@@ -3,6 +3,7 @@ import "./globals.css";
 import FloatingContactButtons from "@/components/FloatingContactButtons";
 import AppShell from "@/components/AppShell";
 import { ContactProvider } from "@/components/ContactProvider";
+import JsonLd from "@/components/JsonLd";
 
 // Production origin is the safe fallback so canonical/OG URLs are correct even
 // if the platform env var is momentarily missing. Never emit localhost in HTML.
@@ -80,6 +81,55 @@ export default function RootLayout({
         <style>{`html, body { margin: 0; padding: 0; background: #141216; color-scheme: dark; }`}</style>
       </head>
       <body className="custom-cursor">
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "DaySpa",
+            "@id": `${SITE_URL}/#organization`,
+            name: "The Serenity Spa",
+            url: SITE_URL,
+            logo: `${SITE_URL}/assets/logo.jpg`,
+            image: `${SITE_URL}/assets/images/about/about-massage.jpg`,
+            email: "theserenitybookings@gmail.com",
+            priceRange: "UGX 100,000 - UGX 1,200,000",
+            currenciesAccepted: "UGX",
+            paymentAccepted: "MTN MoMo, Airtel Money, Cash",
+            address: [
+              {
+                "@type": "PostalAddress",
+                streetAddress: "Sir Apollo Kaggwa Road",
+                addressLocality: "Kampala",
+                addressCountry: "UG",
+              },
+              {
+                "@type": "PostalAddress",
+                streetAddress: "Mengo, Opposite Mengo Hospital",
+                addressLocality: "Kampala",
+                addressCountry: "UG",
+              },
+            ],
+            areaServed: {
+              "@type": "City",
+              name: "Kampala",
+            },
+            openingHoursSpecification: [
+              {
+                "@type": "OpeningHoursSpecification",
+                dayOfWeek: [
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday",
+                  "Saturday",
+                  "Sunday",
+                ],
+                opens: "00:00",
+                closes: "23:59",
+              },
+            ],
+          }}
+        />
         <ContactProvider>
           <AppShell>
             {children}

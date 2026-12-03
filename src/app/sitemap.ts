@@ -10,6 +10,7 @@ const PAGES = [
   "/vip-packages",
   "/mobile-massage",
   "/gallery",
+  "/massage-videos",
   "/blog",
   "/escorts",
   "/booking",
@@ -18,7 +19,7 @@ const PAGES = [
 // A stable date for static pages: using `new Date()` made lastmod change on
 // every crawl, which dilutes the signal. Bump this only when pages materially
 // change.
-const STATIC_LASTMOD = new Date("2026-11-21T00:00:00.000Z");
+const STATIC_LASTMOD = new Date("2026-12-03T00:00:00.000Z");
 
 function postDate(post: any): Date {
   const raw = post?.date ?? post?.createdAt ?? post?.publishedAt ?? post?.id;

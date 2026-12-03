@@ -1,9 +1,16 @@
 import type { Metadata } from "next";
 import { readBlogPosts } from "@/lib/blog-store";
 
-// Article pages are client components (they fetch the post by id), so they
-// cannot export generateMetadata themselves. A server layout supplies the
-// title, description, canonical and OG tags for crawlers and link previews.
+function truncateAtWord(text: string, maxLen = 155): string {
+  const clean = text.replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
+  if (clean.length <= maxLen) return clean;
+  const sliced = clean.slice(0, maxLen);
+  const lastSpace = sliced.lastIndexOf(" ");
+  return (lastSpace > 80 ? sliced.slice(0, lastSpace) : sliced).trim() + "…";
+}
+
+// Article pages delegate rendering to BlogPostClient while the server layout
+// supplies SEO metadata, canonical URL, and Open Graph tags.
 export async function generateMetadata({
   params,
 }: {
@@ -21,21 +28,33 @@ export async function generateMetadata({
   }
 
   const title = String(post.title || "Wellness Article");
-  const description = String(post.excerpt || post.description || post.content || "")
-    .replace(/<[^>]*>/g, "")
-    .replace(/\s+/g, " ")
-    .trim()
-    .slice(0, 160);
+  const rawExcerpt = String(post.excerpt || post.description || "").trim();
+  const rawContent = String(post.content || "").trim();
+  const combined =
+    rawExcerpt.length >= 60
+      ? rawExcerpt
+      : rawContent.length > rawExcerpt.length
+        ? rawContent
+        : `${rawExcerpt} — Wellness insights from The Serenity Spa in Kampala, Uganda.`;
+  const description = truncateAtWord(combined, 155);
+  const canonicalPath = `/blog/${encodeURIComponent(String(post.id))}`;
+  const ogImage = post.coverImage || post.image;
 
   return {
     title: `${title} | The Serenity Spa`,
     description,
-    alternates: { canonical: `/blog/${encodeURIComponent(String(post.id))}` },
+    alternates: { canonical: canonicalPath },
     openGraph: {
       type: "article",
-      title,
+      url: canonicalPath,
+      title: `${title} | The Serenity Spa`,
       description,
-      images: post.coverImage || post.image ? [{ url: String(post.coverImage || post.image) }] : undefined,
+      images: ogImage ? [{ url: String(ogImage) }] : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | The Serenity Spa`,
+      description,
     },
   };
 }

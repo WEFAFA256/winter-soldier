@@ -278,7 +278,7 @@ export default function BlogPage() {
                     <li><a href="/">Home</a></li>
                     <li><span>Journal</span></li>
                 </ul>
-                <h2 class="page-header__title">our journal</h2>
+                <h1 class="page-header__title">our journal</h1>
             </div><!-- /.container -->
         </section><!-- /.page-header -->
 

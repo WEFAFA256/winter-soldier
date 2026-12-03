@@ -337,8 +337,8 @@ export default function Home() {
                 <div class="item hero-intro-slide">
                     <div class="main-slider-two__item">
                         <div class="main-slider-two__bg">
-                            <img src="/assets/images/backgrounds/slider-2-1.jpg" alt="solox" />
-                            <img src="/assets/images/backgrounds/slider-2-1.jpg" alt="solox" />
+                            <img src="/assets/images/backgrounds/slider-2-1.jpg" alt="The Serenity Spa luxury wellness center in Kampala" />
+                            <img src="/assets/images/backgrounds/slider-2-1.jpg" alt="" />
                         </div>
                         <div class="container">
                             <div class="row">
@@ -346,7 +346,7 @@ export default function Home() {
                                     <div class="main-slider-two__content">
                                         <h5 class="main-slider-two__sub-title">Place of your beauty</h5>
                                         <!-- slider-sub-title -->
-                                        <h2 class="main-slider-two__title">The Serenity Spa</h2><!-- slider-title -->
+                                        <h1 class="main-slider-two__title">The Serenity Spa</h1><!-- slider-title -->
                                         <div class="main-slider-two__btn" data-hero-intro-end>
                                             <a href="/services" class="solox-btn solox-btn--base"><span>Discover more</span></a><!-- slider-btn -->
                                         </div>
@@ -359,8 +359,8 @@ export default function Home() {
                 <div class="item">
                     <div class="main-slider-two__item">
                         <div class="main-slider-two__bg">
-                            <img src="/assets/images/backgrounds/slider-2-2.jpg" alt="solox" />
-                            <img src="/assets/images/backgrounds/slider-2-2.jpg" alt="solox" />
+                            <img src="/assets/images/backgrounds/slider-2-2.jpg" alt="The Serenity Spa massage suites in Kampala" />
+                            <img src="/assets/images/backgrounds/slider-2-2.jpg" alt="" />
                         </div>
                         <div class="container">
                             <div class="row">
@@ -381,8 +381,8 @@ export default function Home() {
                 <div class="item">
                     <div class="main-slider-two__item">
                         <div class="main-slider-two__bg">
-                            <img src="/assets/images/backgrounds/slider-2-3.jpg" alt="solox" />
-                            <img src="/assets/images/backgrounds/slider-2-3.jpg" alt="solox" />
+                            <img src="/assets/images/backgrounds/slider-2-3.jpg" alt="Holistic spa therapy at The Serenity Spa" />
+                            <img src="/assets/images/backgrounds/slider-2-3.jpg" alt="" />
                         </div>
                         <div class="container">
                             <div class="row">
@@ -422,7 +422,7 @@ export default function Home() {
                                 <div class="col-md-5">
                                     <div class="about-two__content__thumb">
                                         <img src="/assets/images/about/about-massage.jpg" alt="Serenity Spa therapist performing a massage">
-                                        <div class="about-two__content__thumb__icon"><img src="/assets/images/shapes/why-choose-2-s-2.png" alt="solox"></div>
+                                        <div class="about-two__content__thumb__icon"><img src="/assets/images/shapes/why-choose-2-s-2.png" alt=""></div>
                                     </div>
                                 </div>
                                 <div class="col-md-7">
@@ -457,7 +457,7 @@ export default function Home() {
                                     </li>
                                 </ul>
                             </div>
-                            <div class="about-two__info__flower"><img src="/assets/images/shapes/about-2-flower.png" alt="solox" /></div>
+                            <div class="about-two__info__flower"><img src="/assets/images/shapes/about-2-flower.png" alt="" /></div>
                         </div>
                     </div><!-- /.col-lg-4 -->
                 </div><!-- /.row -->
@@ -515,7 +515,7 @@ export default function Home() {
                                         <div class="contact-one__info__content">
                                             <p class="contact-one__info__text">Have any Question?</p>
                                             <!-- /.contact-one__info__text -->
-                                            <h4 class="contact-one__info__title"><a data-contact-phone href="#">Call us</a></h4><!-- /.contact-one__info__title -->
+                                            <h4 class="contact-one__info__title"><a data-contact-phone href="/booking">Call us</a></h4><!-- /.contact-one__info__title -->
                                         </div><!-- /.contact-one__info__content -->
                                     </li>
                                     <li class="contact-one__info__item">
@@ -555,7 +555,7 @@ export default function Home() {
                                 <p class="contact-one__text">Book a treatment or ask us anything — we reply quickly on WhatsApp.</p>
                                 <div class="form-one__group">
                                     <div class="form-one__control form-one__control--full">
-                                        <a data-contact-whatsapp href="#" class="solox-btn" target="_blank" rel="noopener noreferrer"><span>Chat on WhatsApp</span></a>
+                                        <a data-contact-whatsapp href="/booking" class="solox-btn" target="_blank" rel="noopener noreferrer"><span>Chat on WhatsApp</span></a>
                                     </div><!-- /.form-one__control form-one__control--full -->
                                     <div class="form-one__control form-one__control--full">
                                         <a href="mailto:theserenitybookings@gmail.com?subject=Appointment%20enquiry" class="solox-btn"><span>Email us</span></a>
@@ -565,7 +565,7 @@ export default function Home() {
                         </div><!-- /.col-xl-5 -->
                     </div><!-- /.row -->
                     <div class="contact-one__inner-shape">
-                        <img src="/assets/images/shapes/contact-2-shape-1.png" alt="solox" />
+                        <img src="/assets/images/shapes/contact-2-shape-1.png" alt="" />
                     </div><!-- /.contact-one__shape -->
                 </div><!-- /.contact-one__inner -->
             </div><!-- /.container -->
@@ -600,7 +600,7 @@ export default function Home() {
                             <div class="footer-widget footer-widget--contact">
                                 <h2 class="footer-widget__title">Contact</h2><!-- /.footer-widget__title -->
                                 <ul class="list-unstyled footer-widget__info">
-                                    <li> <a data-contact-phone href="#">Call us</a></li>
+                                    <li> <a data-contact-phone href="/booking">Call us</a></li>
                                     <li> <a href="mailto:theserenitybookings@gmail.com">theserenitybookings@gmail.com</a></li>
                                     <li> <a data-contact-location href="https://www.google.com/maps">Sir Apollo Kaggwa Rd &amp; Mengo, Kampala, Uganda</a></li>
                                 </ul><!-- /.list-unstyled -->

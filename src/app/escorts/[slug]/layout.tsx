@@ -11,10 +11,24 @@ export async function generateMetadata({
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
     .join(" ");
   const title = name && name !== " " ? `${name} - Escort Profile` : "Escort Profile";
+  const description = `View ${name}'s profile, photos, videos and availability at The Serenity Spa, Kampala. Enquire privately via WhatsApp.`;
+  const canonicalPath = `/escorts/${slug}`;
+
   return {
     title: `${title} | The Serenity Spa`,
-    description: `View ${name}'s profile, photos, videos and availability at The Serenity Spa, Kampala. Enquire privately via WhatsApp.`,
-    alternates: { canonical: `/escorts/${slug}` },
+    description,
+    alternates: { canonical: canonicalPath },
+    openGraph: {
+      type: "profile",
+      url: canonicalPath,
+      title: `${title} | The Serenity Spa`,
+      description,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | The Serenity Spa`,
+      description,
+    },
   };
 }
 
