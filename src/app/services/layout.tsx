@@ -9,7 +9,18 @@ const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.executivesere
 export const metadata: Metadata = {
   title: "Massage & Wellness Services in Kampala | The Serenity Spa",
   description:
-    "Explore Swedish, deep tissue, hot stone, aromatherapy, body scrub, and couples massage packages at The Serenity Spa in Kampala.",
+    "Explore Swedish massage, deep tissue therapy, hot stone massage, aromatherapy, body scrubs, sports massage, and couples packages at The Serenity Spa in Mengo & Sir Apollo Kaggwa Rd, Kampala.",
+  keywords: [
+    "massage services Kampala",
+    "Swedish massage Kampala",
+    "deep tissue massage Kampala",
+    "hot stone massage Uganda",
+    "aromatherapy spa Kampala",
+    "body scrub Kampala",
+    "couples massage Kampala",
+    "sports massage Kampala",
+    "best spa in Kampala",
+  ],
   alternates: { canonical: "/services" },
   openGraph: {
     type: "website",
@@ -80,6 +91,45 @@ export default async function Layout({ children }: { children: React.ReactNode }
       itemListElement: serviceItems,
     });
   }
+
+  schemas.push({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "What massage and spa services does The Serenity Spa offer in Kampala?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "The Serenity Spa offers Swedish massage, deep tissue massage, hot stone therapy, aromatherapy, body scrubs, sports massage, signature relaxation massages, couples massages, and luxury VIP packages.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Where is The Serenity Spa located in Kampala and what are your opening hours?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "We operate two branches in Kampala: Sir Apollo Kaggwa Road and Mengo (opposite Mengo Hospital). Both branches are open 24 hours a day, 7 days a week.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "How can I book and pay for a massage at The Serenity Spa?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "You can book online in minutes at executiveserenityspa.com/booking and pay securely via MTN MoMo or Airtel Money, or message us directly on WhatsApp.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Do you offer mobile or hotel outcall massage in Kampala?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes. Our mobile massage therapists deliver full spa treatments to hotels, apartments, and residences across Kololo, Nakasero, Bugolobi, Muyenga, Ntinda, Munyonyo, and Greater Kampala.",
+        },
+      },
+    ],
+  });
 
   return (
     <>

@@ -7,9 +7,17 @@ import { splitServiceCatalog, parseServicePrice, isRealServiceTitle } from "@/li
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.executiveserenityspa.com").replace(/\/$/, "");
 
 export const metadata: Metadata = {
-  title: "VIP Spa Packages & Private Suites in Kampala | The Serenity Spa",
+  title: "VIP Spa Packages & 4-Hands Massage in Kampala | The Serenity Spa",
   description:
-    "Indulge in luxury VIP spa packages, 4-hands & 6-hands massage rituals, and private executive suites at The Serenity Spa in Kampala.",
+    "Indulge in luxury VIP spa packages, 4-hands & 6-hands massage rituals, tantra sessions, and private executive suites at The Serenity Spa in Kampala.",
+  keywords: [
+    "VIP spa packages Kampala",
+    "4 hands massage Kampala",
+    "6 hands massage Kampala",
+    "luxury private spa Kampala",
+    "couples VIP spa Uganda",
+    "executive spa Kampala",
+  ],
   alternates: { canonical: "/vip-packages" },
   openGraph: {
     type: "website",

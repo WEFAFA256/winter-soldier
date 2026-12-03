@@ -5,9 +5,16 @@ import JsonLd from "@/components/JsonLd";
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.executiveserenityspa.com").replace(/\/$/, "");
 
 export const metadata: Metadata = {
-  title: "Book an Appointment | The Serenity Spa",
+  title: "Book a Massage Appointment in Kampala | The Serenity Spa",
   description:
-    "Book a massage, VIP package, or mobile spa session in Kampala and pay securely online with MTN MoMo or Airtel Money.",
+    "Book a Swedish, deep tissue, VIP, or mobile massage session in Kampala online and pay securely with MTN MoMo or Airtel Money.",
+  keywords: [
+    "book massage Kampala",
+    "spa appointment Kampala",
+    "MTN MoMo spa booking",
+    "Airtel Money massage booking",
+    "The Serenity Spa booking",
+  ],
   alternates: { canonical: "/booking" },
   openGraph: {
     type: "website",

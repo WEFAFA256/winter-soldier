@@ -701,6 +701,59 @@ export default function ServicesClient({ initialServices }: { initialServices?: 
           </div>
         </section>
 
+        {/* --- KAMPALA SPA FAQ SECTION (Matches FAQPage Schema) --- */}
+        <section style={{ padding: "60px 0", backgroundColor: "#0e1317", borderTop: "1px solid rgba(194, 167, 78, 0.1)" }}>
+          <div className="container" style={{ maxWidth: "900px" }}>
+            <div style={{ textAlign: "center", marginBottom: "32px" }}>
+              <span style={{ color: "#c2a74e", fontSize: "11px", fontWeight: 700, letterSpacing: "2.5px", textTransform: "uppercase" }}>
+                Kampala Spa Guide
+              </span>
+              <h2 style={{ fontFamily: "Cormorant, serif", fontSize: "clamp(1.7rem, 3.5vw, 2.3rem)", color: "#ffffff", margin: "8px 0 0" }}>
+                Frequently Asked Questions
+              </h2>
+            </div>
+            <div className="row g-3">
+              {[
+                {
+                  q: "What massage and spa services does The Serenity Spa offer in Kampala?",
+                  a: "We offer Swedish massage, deep tissue massage, hot stone therapy, aromatherapy, body scrubs, sports massage, signature relaxation massages, couples massages, and luxury VIP packages.",
+                },
+                {
+                  q: "Where is The Serenity Spa located in Kampala and what are your hours?",
+                  a: "We operate two branches in Kampala: Sir Apollo Kaggwa Road and Mengo (opposite Mengo Hospital). Both locations are open 24 hours a day, 7 days a week.",
+                },
+                {
+                  q: "How can I book and pay for a massage at The Serenity Spa?",
+                  a: "Book online in minutes on our Booking page and pay securely via MTN MoMo or Airtel Money, or reach our concierge directly on WhatsApp.",
+                },
+                {
+                  q: "Do you offer mobile or hotel outcall massage in Kampala?",
+                  a: "Yes. Our mobile massage therapists deliver full spa treatments to hotels, apartments, and residences across Kololo, Nakasero, Bugolobi, Muyenga, Ntinda, Munyonyo, and Greater Kampala.",
+                },
+              ].map((item) => (
+                <div key={item.q} className="col-md-6">
+                  <div
+                    style={{
+                      height: "100%",
+                      padding: "20px 22px",
+                      borderRadius: "10px",
+                      backgroundColor: "#141a20",
+                      border: "1px solid rgba(194, 167, 78, 0.16)",
+                    }}
+                  >
+                    <h3 style={{ fontFamily: "Cormorant, serif", fontSize: "1.2rem", color: "#f3e2a6", margin: "0 0 8px" }}>
+                      {item.q}
+                    </h3>
+                    <p style={{ color: "#9ca3af", fontSize: "13.5px", lineHeight: 1.65, margin: 0 }}>
+                      {item.a}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* --- NATIVE SOLOX LUXURY FOOTER --- */}
         <footer className="main-footer-two" style={{ backgroundColor: "#0b0f13", borderTop: "1px solid rgba(255,255,255,0.06)", padding: "70px 0 30px 0" }}>
           <div className="container">

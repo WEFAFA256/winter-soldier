@@ -7,9 +7,16 @@ import { parseServicePrice, isRealServiceTitle } from "@/lib/service-order";
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.executiveserenityspa.com").replace(/\/$/, "");
 
 export const metadata: Metadata = {
-  title: "Mobile Massage & Outcall Spa in Kampala | The Serenity Spa",
+  title: "Mobile Massage & Hotel Outcall Spa in Kampala | The Serenity Spa",
   description:
-    "Professional mobile massage delivered to your hotel, residence, or executive apartment anywhere in Kampala, 24/7.",
+    "24/7 professional mobile massage delivered to your hotel or home in Kololo, Nakasero, Bugolobi, Muyenga, Ntinda, Munyonyo, and Greater Kampala.",
+  keywords: [
+    "mobile massage Kampala",
+    "outcall massage Kampala",
+    "home massage service Kampala",
+    "hotel massage Kololo Nakasero",
+    "24 hour mobile massage Uganda",
+  ],
   alternates: { canonical: "/mobile-massage" },
   openGraph: {
     type: "website",

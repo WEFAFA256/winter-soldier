@@ -11,17 +11,36 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.executiveseren
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "The Serenity Spa | Luxury Massage & Wellness Center",
+  title: "The Serenity Spa | Luxury Massage & Wellness Center in Kampala",
   description:
-    "The Serenity Spa is a premier luxury wellness center in Kampala offering hydrotherapy, relaxing massages, and holistic treatments.",
+    "The Serenity Spa is Kampala's premier 24-hour luxury day spa in Mengo & Sir Apollo Kaggwa Rd. Book Swedish, deep tissue, hot stone, aromatherapy, couples, VIP, and mobile massage in Uganda.",
+  keywords: [
+    "The Serenity Spa Kampala",
+    "luxury spa in Kampala",
+    "massage in Kampala",
+    "massage Uganda",
+    "24 hour spa Kampala",
+    "Swedish massage Kampala",
+    "deep tissue massage Kampala",
+    "hot stone massage Kampala",
+    "aromatherapy massage Uganda",
+    "body scrub Kampala",
+    "couples massage Kampala",
+    "VIP spa packages Kampala",
+    "mobile massage Kampala",
+    "outcall massage Kampala",
+    "spa in Mengo Kampala",
+    "Sir Apollo Kaggwa spa",
+  ],
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "en_UG",
     siteName: "The Serenity Spa",
     url: SITE_URL,
-    title: "The Serenity Spa | Luxury Massage & Wellness Center",
-    description: "Luxury massage and wellness treatments in Kampala, Uganda.",
+    title: "The Serenity Spa | Luxury Massage & Wellness Center in Kampala",
+    description:
+      "Kampala's premier 24-hour luxury spa offering Swedish, deep tissue, hot stone, aromatherapy, body scrubs, VIP packages, and mobile massage across Mengo, Kololo, Nakasero & Greater Kampala.",
     // Search / social results show the actual site logo, not a placeholder.
     images: [
       {
@@ -90,6 +109,9 @@ export default function RootLayout({
             "@type": "DaySpa",
             "@id": `${SITE_URL}/#organization`,
             name: "The Serenity Spa",
+            alternateName: "Executive Serenity Spa Kampala",
+            description:
+              "24-hour luxury massage and wellness spa in Kampala, Uganda offering Swedish massage, deep tissue therapy, hot stone massage, aromatherapy, body scrubs, couples rituals, VIP suites, and mobile outcall massage.",
             url: SITE_URL,
             logo: `${SITE_URL}/assets/logo.jpg`,
             image: `${SITE_URL}/assets/images/about/about-massage.jpg`,
@@ -97,6 +119,17 @@ export default function RootLayout({
             priceRange: "UGX 100,000 - UGX 1,200,000",
             currenciesAccepted: "UGX",
             paymentAccepted: "MTN MoMo, Airtel Money, Cash",
+            knowsAbout: [
+              "Swedish Massage",
+              "Deep Tissue Massage",
+              "Hot Stone Massage",
+              "Aromatherapy",
+              "Body Scrubs",
+              "Sports Massage",
+              "Couples Massage",
+              "4-Hands & 6-Hands Massage",
+              "Mobile Outcall Massage",
+            ],
             address: [
               {
                 "@type": "PostalAddress",
