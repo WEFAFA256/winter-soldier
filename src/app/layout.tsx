@@ -43,6 +43,9 @@ export const metadata: Metadata = {
     apple: { url: "/assets/images/favicons/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
   },
   manifest: "/assets/images/favicons/site.webmanifest",
+  verification: {
+    google: "GZ6isS8hesxm0StwVaoEs09tOAi6g0fAcDjRnkOKKJo",
+  },
 };
 
 export default function RootLayout({
