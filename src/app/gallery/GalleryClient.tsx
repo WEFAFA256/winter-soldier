@@ -88,7 +88,7 @@ const GalleryCard = memo(function GalleryCard({
 
   return (
     <div
-      className={`col-xl-3 col-lg-4 col-md-6 col-6 gallery-card-col sf-out`}
+      className={`col-xl-3 col-lg-4 col-md-6 col-6 gallery-card-col`}
       style={{ "--sf-delay": `${(index % 4) * 0.07}s` } as React.CSSProperties}
     >      <div
         className={`gallery-card-inner gallery-card-available-${isAvailable ? "yes" : "no"}`}
@@ -735,6 +735,13 @@ export default function GalleryPage({
                 // — far cheaper than one observer per card during scroll.
                 const cols = grid.querySelectorAll<HTMLElement>(".gallery-card-col");
                 if (cols.length === 0) return;
+                if (/bot|google|crawl|spider|lighthouse|headless/i.test(navigator.userAgent || "")) {
+                  cols.forEach((col) => {
+                    col.classList.remove("sf-out");
+                    col.classList.add("sf-in");
+                  });
+                  return;
+                }
                 const obs = new IntersectionObserver((entries) => {
                   entries.forEach((entry) => {
                     const el = entry.target as HTMLElement;

@@ -3,16 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * useScrollFloat — repeating float-in animation triggered every time
- * an element scrolls into the viewport.
+ * useScrollFloat — float-in animation triggered as cards enter the viewport.
  *
- * Unlike usePageReveal (one-shot), this re-applies the CSS class each
- * time the element enters view and removes it when it leaves, so the
- * animation replays on every scroll-in.
- *
- * Returns:
- *   ref       — attach to the element's container
- *   floatClass — "" | "sf-in"  (apply to that element's className)
+ * Defaults to visible (`""`, opacity: 1) on SSR and for automated crawlers
+ * (Googlebot / GSC Live Test) so cards are never hidden in crawler screenshots.
  */
 export function useScrollFloat<T extends HTMLElement>(options?: {
   /** Stagger delay in seconds (default 0) */
@@ -23,7 +17,7 @@ export function useScrollFloat<T extends HTMLElement>(options?: {
   rootMargin?: string;
 }) {
   const ref = useRef<T>(null);
-  const [visible, setVisible] = useState(false);
+  const [floatClass, setFloatClass] = useState<"" | "sf-in" | "sf-out">("");
 
   const delay = options?.delay ?? 0;
   const threshold = options?.threshold ?? 0.1;
@@ -31,15 +25,27 @@ export function useScrollFloat<T extends HTMLElement>(options?: {
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+
+    // Never hide cards from search-engine / headless screenshot crawlers.
+    if (/bot|google|crawl|spider|lighthouse|headless/i.test(navigator.userAgent || "")) {
+      setFloatClass("sf-in");
+      return;
+    }
+
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      setFloatClass("sf-in");
+    } else {
+      setFloatClass("sf-out");
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setVisible(true);
+          setFloatClass("sf-in");
         } else {
-          // Reset so the animation fires again next time it enters
-          setVisible(false);
+          setFloatClass("sf-out");
         }
       },
       { threshold, rootMargin }
@@ -51,7 +57,7 @@ export function useScrollFloat<T extends HTMLElement>(options?: {
 
   return {
     ref,
-    floatClass: visible ? "sf-in" : "sf-out",
+    floatClass,
     style: { "--sf-delay": `${delay}s` } as React.CSSProperties,
   };
 }
