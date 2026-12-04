@@ -11,7 +11,8 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.executiveseren
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "The Serenity Spa | Luxury Massage & Wellness Center in Kampala",
+  applicationName: "Executive Serenity Spa",
+  title: "Executive Serenity Spa | Luxury Massage & Wellness Center in Kampala",
   description:
     "The Serenity Spa is Kampala's premier 24-hour luxury day spa in Mengo & Sir Apollo Kaggwa Rd. Book Swedish, deep tissue, hot stone, aromatherapy, couples, VIP, and mobile massage in Uganda.",
   keywords: [
@@ -36,9 +37,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_UG",
-    siteName: "The Serenity Spa",
+    siteName: "Executive Serenity Spa",
     url: SITE_URL,
-    title: "The Serenity Spa | Luxury Massage & Wellness Center in Kampala",
+    title: "Executive Serenity Spa | Luxury Massage & Wellness Center in Kampala",
     description:
       "Kampala's premier 24-hour luxury spa offering Swedish, deep tissue, hot stone, aromatherapy, body scrubs, VIP packages, and mobile massage across Mengo, Kololo, Nakasero & Greater Kampala.",
     // Search / social results show the actual site logo, not a placeholder.
@@ -104,67 +105,76 @@ export default function RootLayout({
       </head>
       <body className="custom-cursor">
         <JsonLd
-          data={{
-            "@context": "https://schema.org",
-            "@type": "DaySpa",
-            "@id": `${SITE_URL}/#organization`,
-            name: "The Serenity Spa",
-            alternateName: "Executive Serenity Spa Kampala",
-            description:
-              "24-hour luxury massage and wellness spa in Kampala, Uganda offering Swedish massage, deep tissue therapy, hot stone massage, aromatherapy, body scrubs, couples rituals, VIP suites, and mobile outcall massage.",
-            url: SITE_URL,
-            logo: `${SITE_URL}/assets/logo.jpg`,
-            image: `${SITE_URL}/assets/images/about/about-massage.jpg`,
-            email: "theserenitybookings@gmail.com",
-            priceRange: "UGX 100,000 - UGX 1,200,000",
-            currenciesAccepted: "UGX",
-            paymentAccepted: "MTN MoMo, Airtel Money, Cash",
-            knowsAbout: [
-              "Swedish Massage",
-              "Deep Tissue Massage",
-              "Hot Stone Massage",
-              "Aromatherapy",
-              "Body Scrubs",
-              "Sports Massage",
-              "Couples Massage",
-              "4-Hands & 6-Hands Massage",
-              "Mobile Outcall Massage",
-            ],
-            address: [
-              {
-                "@type": "PostalAddress",
-                streetAddress: "Sir Apollo Kaggwa Road",
-                addressLocality: "Kampala",
-                addressCountry: "UG",
-              },
-              {
-                "@type": "PostalAddress",
-                streetAddress: "Mengo, Opposite Mengo Hospital",
-                addressLocality: "Kampala",
-                addressCountry: "UG",
-              },
-            ],
-            areaServed: {
-              "@type": "City",
-              name: "Kampala",
+          data={[
+            {
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: "Executive Serenity Spa",
+              alternateName: ["The Serenity Spa", "Executive Serenity Spa Kampala"],
+              url: `${SITE_URL}/`,
             },
-            openingHoursSpecification: [
-              {
-                "@type": "OpeningHoursSpecification",
-                dayOfWeek: [
-                  "Monday",
-                  "Tuesday",
-                  "Wednesday",
-                  "Thursday",
-                  "Friday",
-                  "Saturday",
-                  "Sunday",
-                ],
-                opens: "00:00",
-                closes: "23:59",
+            {
+              "@context": "https://schema.org",
+              "@type": "DaySpa",
+              "@id": `${SITE_URL}/#organization`,
+              name: "Executive Serenity Spa",
+              alternateName: "The Serenity Spa",
+              description:
+                "24-hour luxury massage and wellness spa in Kampala, Uganda offering Swedish massage, deep tissue therapy, hot stone massage, aromatherapy, body scrubs, couples rituals, VIP suites, and mobile outcall massage.",
+              url: SITE_URL,
+              logo: `${SITE_URL}/assets/logo.jpg`,
+              image: `${SITE_URL}/assets/images/about/about-massage.jpg`,
+              email: "theserenitybookings@gmail.com",
+              priceRange: "UGX 100,000 - UGX 1,200,000",
+              currenciesAccepted: "UGX",
+              paymentAccepted: "MTN MoMo, Airtel Money, Cash",
+              knowsAbout: [
+                "Swedish Massage",
+                "Deep Tissue Massage",
+                "Hot Stone Massage",
+                "Aromatherapy",
+                "Body Scrubs",
+                "Sports Massage",
+                "Couples Massage",
+                "4-Hands & 6-Hands Massage",
+                "Mobile Outcall Massage",
+              ],
+              address: [
+                {
+                  "@type": "PostalAddress",
+                  streetAddress: "Sir Apollo Kaggwa Road",
+                  addressLocality: "Kampala",
+                  addressCountry: "UG",
+                },
+                {
+                  "@type": "PostalAddress",
+                  streetAddress: "Mengo, Opposite Mengo Hospital",
+                  addressLocality: "Kampala",
+                  addressCountry: "UG",
+                },
+              ],
+              areaServed: {
+                "@type": "City",
+                name: "Kampala",
               },
-            ],
-          }}
+              openingHoursSpecification: [
+                {
+                  "@type": "OpeningHoursSpecification",
+                  dayOfWeek: [
+                    "Monday",
+                    "Tuesday",
+                    "Wednesday",
+                    "Thursday",
+                    "Friday",
+                    "Saturday",
+                    "Sunday",
+                  ],
+                  opens: "00:00",
+                  closes: "23:59",
+                },
+              ],
+            },
+          ]}
         />
         <ContactProvider>
           <AppShell>
