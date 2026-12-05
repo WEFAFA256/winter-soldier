@@ -15,6 +15,7 @@ import {
   isRealServiceTitle,
 } from "@/lib/service-order";
 import QRCode from "qrcode";
+import posthog from "posthog-js";
 
 /* ─── Real Services Catalog (Mirrored from active R2 catalog) ───────────── */
 const SERVICES = [
@@ -627,6 +628,12 @@ function BookingFormInner() {
       );
       // Stay on the booking form until payment is actually confirmed.
       setPaymentStarted(true);
+      posthog.capture("booking_payment_initiated", {
+        service: selectedService.name,
+        category: selectedService.category,
+        provider,
+        amount: Number(created.amount) || selectedService.price,
+      });
     } catch (err) {
       // If the booking was created but the prompt failed, release our own slot
       // so the customer's retry does not collide with their own pending row.
@@ -667,6 +674,10 @@ function BookingFormInner() {
             setPaymentNotice("Payment received. Your booking is confirmed.");
             setSubmitted(true);
             setPollStopped(true);
+            posthog.capture("booking_confirmed", {
+              service: bookingSummary.service,
+              amount: bookingSummary.price,
+            });
             return;
           }
           if (data.booking.status !== "PENDING_PAYMENT") {

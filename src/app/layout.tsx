@@ -4,6 +4,7 @@ import FloatingContactButtons from "@/components/FloatingContactButtons";
 import AppShell from "@/components/AppShell";
 import { ContactProvider } from "@/components/ContactProvider";
 import JsonLd from "@/components/JsonLd";
+import PostHogProvider from "@/components/PostHogProvider";
 
 // Production origin is the safe fallback so canonical/OG URLs are correct even
 // if the platform env var is momentarily missing. Never emit localhost in HTML.
@@ -177,6 +178,7 @@ export default function RootLayout({
           ]}
         />
         <ContactProvider>
+          <PostHogProvider />
           <AppShell>
             {children}
           </AppShell>

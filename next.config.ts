@@ -23,12 +23,12 @@ if (configured) connectOrigins.add(configured);
 
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  "script-src 'self' 'unsafe-inline' https://us.i.posthog.com https://us-assets.i.posthog.com",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com data:",
   "img-src 'self' data: https:",
   `media-src 'self' ${[...connectOrigins].join(" ")}`,
-  `connect-src 'self' ${[...connectOrigins].join(" ")}`,
+  `connect-src 'self' ${[...connectOrigins].join(" ")} https://us.i.posthog.com https://us-assets.i.posthog.com`,
   "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://maps.google.com",
   "frame-ancestors 'none'",
   "form-action 'self'",
