@@ -256,7 +256,6 @@ export default function BlogClient({ initialPosts }: { initialPosts?: any[] }) {
                             <li><a href="/mobile-massage">Mobile Massage</a></li>
                             <li><a href="/gallery">Gallery</a></li>
                             <li class="current"><a href="/blog">Blog</a></li>
-                            <li><a href="/escorts">Escorts</a></li>
                         </ul>
                     </nav><!-- /.main-header__nav -->
                     <div class="main-header__right">

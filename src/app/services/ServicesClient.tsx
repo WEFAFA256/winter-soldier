@@ -392,9 +392,6 @@ export default function ServicesClient({ initialServices }: { initialServices?: 
                   <li className="">
                     <Link href="/blog">Blog</Link>
                   </li>
-                  <li className="">
-                    <Link href="/escorts">Escorts</Link>
-                  </li>
                 </ul>
               </nav>
 
@@ -782,7 +779,6 @@ export default function ServicesClient({ initialServices }: { initialServices?: 
                   <li><Link href="/services" style={{ color: "#c2a74e", textDecoration: "none" }}>Services</Link></li>
                   <li><Link href="/gallery" style={{ color: "#9ca3af", textDecoration: "none" }}>Gallery</Link></li>
                   <li><Link href="/blog" style={{ color: "#9ca3af", textDecoration: "none" }}>Blog</Link></li>
-                  <li><Link href="/escorts" style={{ color: "#9ca3af", textDecoration: "none" }}>Escorts</Link></li>
                 </ul>
               </div>
 

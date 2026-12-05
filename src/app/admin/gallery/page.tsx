@@ -1038,7 +1038,6 @@ export default function AdminGalleryPage() {
     { id:"services", label:"Services", icon:"💅", count:services.length },
     { id:"vip", label:"VIP", icon:"👑", count:vipServices.length },
     { id:"mobile", label:"Mobile Massage", icon:"🚗", count:mobileMassage.length },
-    { id:"escorts", label:"Escorts", icon:"💃", count:escorts.length },
     { id:"blog", label:"Blog", icon:"📝", count:blogs.length },
     { id:"bookings", label:"Bookings", icon:"📅" },
     { id:"info", label:"Settings", icon:"⚙️" },

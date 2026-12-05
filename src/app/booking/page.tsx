@@ -851,9 +851,6 @@ function BookingFormInner() {
                   <li className="">
                     <Link href="/blog">Blog</Link>
                   </li>
-                  <li className="">
-                    <Link href="/escorts">Escorts</Link>
-                  </li>
                 </ul>
               </nav>
 

@@ -90,7 +90,6 @@ export default function BlogPostClient({
                 <li><Link href="/mobile-massage">Mobile Massage</Link></li>
                 <li><Link href="/gallery">Gallery</Link></li>
                 <li className="current"><Link href="/blog">Blog</Link></li>
-                <li><Link href="/escorts">Escorts</Link></li>
               </ul>
             </nav>
 

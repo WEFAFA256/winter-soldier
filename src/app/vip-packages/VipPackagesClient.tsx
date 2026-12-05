@@ -407,9 +407,6 @@ export default function VipPackagesClient({ initialPackages }: { initialPackages
                   <li className="">
                     <Link href="/blog">Blog</Link>
                   </li>
-                  <li className="">
-                    <Link href="/escorts">Escorts</Link>
-                  </li>
                 </ul>
               </nav>
 
@@ -537,7 +534,6 @@ export default function VipPackagesClient({ initialPackages }: { initialPackages
               <li><Link href="/mobile-massage" style={{ color: "#9ca3af", textDecoration: "none" }}>Mobile Massage</Link></li>
               <li><Link href="/gallery" style={{ color: "#9ca3af", textDecoration: "none" }}>Gallery</Link></li>
               <li><Link href="/blog" style={{ color: "#9ca3af", textDecoration: "none" }}>Blog</Link></li>
-                  <li><Link href="/escorts" style={{ color: "#9ca3af", textDecoration: "none" }}>Escorts</Link></li>
             </ul>
             <div>&copy; {new Date().getFullYear()} The Serenity Spa. All rights reserved.</div>
           </div>

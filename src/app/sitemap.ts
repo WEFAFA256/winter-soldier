@@ -2,7 +2,6 @@ import type { MetadataRoute } from "next";
 import { siteOrigin } from "@/lib/site-url";
 import { readBlogPosts } from "@/lib/blog-store";
 import { workerApi } from "@/lib/r2-media";
-import { escortSlug } from "@/lib/escorts";
 import { normalizeSiteVideos } from "@/lib/site-videos";
 import { splitServiceCatalog, isRealServiceTitle } from "@/lib/service-order";
 
@@ -79,12 +78,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     Array.isArray(galleryImagesRaw) ? galleryImagesRaw.map((g: any) => g?.src || g?.url) : [],
     origin,
     100
-  );
-
-  const escortsList = Array.isArray(content?.escorts) ? content.escorts : [];
-  const escortImages = collectImages(
-    escortsList.map((e: any) => e?.image),
-    origin
   );
 
   const massageVideos = normalizeSiteVideos(content?.massageVideos)
@@ -175,13 +168,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "daily",
       priority: 0.8,
     },
-    {
-      url: `${origin}/escorts`,
-      lastModified: STATIC_LASTMOD,
-      changeFrequency: "weekly",
-      priority: 0.7,
-      ...(escortImages.length ? { images: escortImages } : {}),
-    },
   ];
 
   const articleEntries: MetadataRoute.Sitemap = posts
@@ -197,21 +183,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       };
     });
 
-  const seenEscortSlugs = new Set<string>();
-  const escortEntries: MetadataRoute.Sitemap = [];
-  for (const e of escortsList) {
-    const slug = String(e?.slug || "").trim() || escortSlug(String(e?.name || ""));
-    if (!slug || seenEscortSlugs.has(slug)) continue;
-    seenEscortSlugs.add(slug);
-    const imgs = collectImages([e?.image, ...(Array.isArray(e?.gallery) ? e.gallery : [])], origin, 20);
-    escortEntries.push({
-      url: `${origin}/escorts/${encodeURIComponent(slug)}`,
-      lastModified: STATIC_LASTMOD,
-      changeFrequency: "weekly",
-      priority: 0.6,
-      ...(imgs.length ? { images: imgs } : {}),
-    });
-  }
-
-  return [...staticPages, ...articleEntries, ...escortEntries];
+  return [...staticPages, ...articleEntries];
 }
