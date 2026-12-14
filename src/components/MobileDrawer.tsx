@@ -175,7 +175,7 @@ export default function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
             }}
           >
             <i className="fab fa-telegram" style={{ fontSize: '16px' }}></i>
-            Join Telegram
+            Telegram Us
           </a>
 
           <a
