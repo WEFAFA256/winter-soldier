@@ -293,7 +293,7 @@ export default function BlogClient({ initialPosts }: { initialPosts?: any[] }) {
                                 <a href="/" class="footer-widget__logo">
                                     <img src="/assets/images/logo-light.png" width="155" alt="The Serenity Spa">
                                 </a>
-                                <a href="mailto:theserenitybookings@gmail.com?subject=Spa%20updates" class="footer-widget__newsletter-link">Get spa updates by email →</a>
+                                <a href="mailto:serenitybookingsug@gmail.com?subject=Spa%20updates" class="footer-widget__newsletter-link">Get spa updates by email →</a>
                             </div>
                         </div>
                         <div class="col-md-6 col-xl-2">
@@ -312,7 +312,7 @@ export default function BlogClient({ initialPosts }: { initialPosts?: any[] }) {
                                 <h2 class="footer-widget__title">Contact</h2>
                                 <ul class="list-unstyled footer-widget__info">
                                     <li><a href="${esc(phoneHref)}">${esc(phoneDisplay || "Call us")}</a></li>
-                                    <li><a href="mailto:theserenitybookings@gmail.com">theserenitybookings@gmail.com</a></li>
+                                    <li><a href="mailto:serenitybookingsug@gmail.com">serenitybookingsug@gmail.com</a></li>
                                     <li><a href="https://www.google.com/maps">${esc(locationDisplay)}</a></li>
                                 </ul>
                             </div>

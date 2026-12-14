@@ -9,7 +9,7 @@ import { useSiteContact } from "@/components/ContactProvider";
 // /api/content resolves. A Home re-render makes React re-inject the whole
 // dangerouslySetInnerHTML template, which restarts the hero keyframes.
 function HomeContactSlots() {
-  const { ready, phoneHref, phoneDisplay, whatsappLink, locationDisplay } = useSiteContact();
+  const { ready, phoneHref, phoneDisplay, telegramUrl, locationDisplay } = useSiteContact();
 
   useEffect(() => {
     if (!ready) return;
@@ -30,8 +30,8 @@ function HomeContactSlots() {
     setText("[data-contact-phone]", phoneDisplay || "Call us");
     setHref("[data-contact-phone]", phoneHref);
     setText("[data-contact-location]", locationDisplay || "Kampala, Uganda");
-    setHref("[data-contact-whatsapp]", whatsappLink("Hello The Serenity Spa, I'd like to book an appointment."));
-  }, [ready, phoneHref, phoneDisplay, whatsappLink, locationDisplay]);
+    setHref("[data-contact-telegram]", telegramUrl);
+  }, [ready, phoneHref, phoneDisplay, telegramUrl, locationDisplay]);
 
   return null;
 }
@@ -522,7 +522,7 @@ export default function Home() {
                                         <div class="contact-one__info__content">
                                             <p class="contact-one__info__text">Write Email </p>
                                             <!-- /.contact-one__info__text -->
-                                            <h4 class="contact-one__info__title"><a href="mailto:theserenitybookings@gmail.com">theserenitybookings@gmail.com</a></h4>
+                                            <h4 class="contact-one__info__title"><a href="mailto:serenitybookingsug@gmail.com">serenitybookingsug@gmail.com</a></h4>
                                             <!-- /.contact-one__info__title -->
                                         </div><!-- /.contact-one__info__content -->
                                     </li>
@@ -549,13 +549,13 @@ export default function Home() {
                                         <h3 class="sec-title__title">book Now</h3><!-- /.sec-title__title -->
                                     </div><!-- /.sec-title -->
                                 </div><!-- /.contact-one__form__top -->
-                                <p class="contact-one__text">Book a treatment or ask us anything — we reply quickly on WhatsApp.</p>
+                                <p class="contact-one__text">Book a treatment or ask us anything — we reply quickly on Telegram.</p>
                                 <div class="form-one__group">
                                     <div class="form-one__control form-one__control--full">
-                                        <a data-contact-whatsapp href="/booking" class="solox-btn" target="_blank" rel="noopener noreferrer"><span>Chat on WhatsApp</span></a>
+                                        <a data-contact-telegram href="/booking" class="solox-btn" target="_blank" rel="noopener noreferrer" style="background-color:#229ED9;"><span>Join Telegram</span></a>
                                     </div><!-- /.form-one__control form-one__control--full -->
                                     <div class="form-one__control form-one__control--full">
-                                        <a href="mailto:theserenitybookings@gmail.com?subject=Appointment%20enquiry" class="solox-btn"><span>Email us</span></a>
+                                        <a href="mailto:serenitybookingsug@gmail.com?subject=Appointment%20enquiry" class="solox-btn"><span>Email us</span></a>
                                     </div><!-- /.form-one__control form-one__control--full -->
                                 </div><!-- /.form-one__group -->
                             </div>
@@ -579,7 +579,7 @@ export default function Home() {
                                 <a href="/" class="footer-widget__logo">
                                     <img src="/assets/images/logo-light.png" width="155" alt="The Serenity Spa">
                                 </a>
-                                <a href="mailto:theserenitybookings@gmail.com?subject=Spa%20updates" class="footer-widget__newsletter-link">Get spa updates by email →</a>
+                                <a href="mailto:serenitybookingsug@gmail.com?subject=Spa%20updates" class="footer-widget__newsletter-link">Get spa updates by email →</a>
                             </div><!-- /.footer-widget -->
                         </div><!-- /.col-md-6 -->
                         <div class="col-md-6 col-xl-2">
@@ -598,7 +598,7 @@ export default function Home() {
                                 <h2 class="footer-widget__title">Contact</h2><!-- /.footer-widget__title -->
                                 <ul class="list-unstyled footer-widget__info">
                                     <li> <a data-contact-phone href="/booking">Call us</a></li>
-                                    <li> <a href="mailto:theserenitybookings@gmail.com">theserenitybookings@gmail.com</a></li>
+                                    <li> <a href="mailto:serenitybookingsug@gmail.com">serenitybookingsug@gmail.com</a></li>
                                     <li> <a data-contact-location href="https://www.google.com/maps">Sir Apollo Kaggwa Rd &amp; Mengo, Kampala, Uganda</a></li>
                                 </ul><!-- /.list-unstyled -->
                             </div><!-- /.footer-widget -->

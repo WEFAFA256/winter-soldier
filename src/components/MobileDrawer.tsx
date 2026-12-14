@@ -12,7 +12,7 @@ interface MobileDrawerProps {
 
 export default function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
   const pathname = usePathname();
-  const { phoneHref, phoneDisplay, whatsappLink, locationDisplay } = useSiteContact();
+  const { phoneHref, phoneDisplay, telegramUrl, locationDisplay } = useSiteContact();
 
   useEffect(() => {
     if (isOpen) {
@@ -155,7 +155,7 @@ export default function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
           </div>
 
           <a
-            href={whatsappLink()}
+            href={telegramUrl}
             target="_blank"
             rel="noopener noreferrer"
             style={{
@@ -165,7 +165,7 @@ export default function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
               gap: '8px',
               padding: '12px',
               borderRadius: '6px',
-              backgroundColor: '#25D366',
+              backgroundColor: '#229ED9',
               color: '#ffffff',
               fontWeight: 700,
               fontSize: '13px',
@@ -174,8 +174,8 @@ export default function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
               marginBottom: '10px',
             }}
           >
-            <i className="fab fa-whatsapp" style={{ fontSize: '16px' }}></i>
-            WhatsApp Us
+            <i className="fab fa-telegram" style={{ fontSize: '16px' }}></i>
+            Join Telegram
           </a>
 
           <a

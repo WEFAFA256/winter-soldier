@@ -125,7 +125,7 @@ export default function RootLayout({
               url: SITE_URL,
               logo: `${SITE_URL}/assets/logo.jpg`,
               image: `${SITE_URL}/assets/images/about/about-massage.jpg`,
-              email: "theserenitybookings@gmail.com",
+              email: "serenitybookingsug@gmail.com",
               priceRange: "UGX 100,000 - UGX 1,200,000",
               currenciesAccepted: "UGX",
               paymentAccepted: "MTN MoMo, Airtel Money, Cash",

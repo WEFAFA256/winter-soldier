@@ -59,7 +59,7 @@ const TIME_SLOTS = [
   "09:00 PM", "10:00 PM",
 ];
 
-const EMAIL = "theserenitybookings@gmail.com";
+const EMAIL = "serenitybookingsug@gmail.com";
 
 // Real booking + MTN/Airtel payment API (Cloudflare Worker). The PawaPay
 // callback URL registered in the dashboard points to this same host.

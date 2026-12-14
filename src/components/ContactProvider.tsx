@@ -10,6 +10,7 @@ import React, {
 } from "react";
 import { usePathname } from "next/navigation";
 import { fetchSiteContent, getCachedSiteContent } from "@/lib/service-order";
+import { TELEGRAM_URL } from "@/lib/telegram";
 
 export interface SpaLocationItem {
   name: string;
@@ -38,6 +39,7 @@ interface ContactContextValue {
   whatsappDisplay: string;
   whatsappNumber: string;
   whatsappLink: (message?: string) => string;
+  telegramUrl: string;
   emailDisplay: string;
   emailHref: string;
   locationDisplay: string;
@@ -57,6 +59,7 @@ const EMPTY_CONTACT: ContactContextValue = {
   whatsappDisplay: "",
   whatsappNumber: "",
   whatsappLink: () => "#",
+  telegramUrl: TELEGRAM_URL,
   emailDisplay: "",
   emailHref: "#",
   locationDisplay: "",
@@ -181,6 +184,7 @@ export function ContactProvider({ children }: { children: React.ReactNode }) {
         const base = `https://wa.me/${whatsappNumber}`;
         return message ? `${base}?text=${encodeURIComponent(message)}` : base;
       },
+      telegramUrl: TELEGRAM_URL,
       emailDisplay: emailRaw,
       emailHref: emailRaw ? `mailto:${emailRaw}` : "#",
       locationDisplay: locationRaw,

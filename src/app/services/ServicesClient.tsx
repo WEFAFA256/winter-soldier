@@ -787,7 +787,7 @@ export default function ServicesClient({ initialServices }: { initialServices?: 
                 <p style={{ color: "#9ca3af", fontSize: "13px", lineHeight: 1.7, margin: 0 }}>
                   Sir Apollo Kaggwa Rd &amp; Mengo, Kampala<br />
                   Phone: <a href={phoneHref} style={{ color: "#c2a74e", textDecoration: "none" }}>{phoneDisplay || "Call us"}</a><br />
-                  Email: <a href="mailto:theserenitybookings@gmail.com" style={{ color: "#c2a74e", textDecoration: "none" }}>theserenitybookings@gmail.com</a>
+                  Email: <a href="mailto:serenitybookingsug@gmail.com" style={{ color: "#c2a74e", textDecoration: "none" }}>serenitybookingsug@gmail.com</a>
                 </p>
               </div>
 
