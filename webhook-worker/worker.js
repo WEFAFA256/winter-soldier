@@ -726,6 +726,7 @@ async function createBooking(request, env) {
   const date = String(input.date || "").trim();
   const time = String(input.time || "").trim();
   const notes = String(input.notes || "").trim().slice(0, 1000);
+  const payAtSpa = input.payAtSpa === true || String(input.paymentMethod || "").toUpperCase() === "PAY_AT_SPA";
 
   if ((!serviceId && !serviceTitle) || name.length < 2) return fail("service and name are required");
   if (!phone) return fail("Enter a valid Uganda phone number (e.g. 0755123456)");
@@ -746,16 +747,19 @@ async function createBooking(request, env) {
   const bookingId = crypto.randomUUID();
   const depositId = crypto.randomUUID();
   const now = new Date().toISOString();
+  const initialStatus = payAtSpa ? "CONFIRMED" : "PENDING_PAYMENT";
+  const paymentProvider = payAtSpa ? "PAY_AT_SPA" : null;
+  const confirmedAt = payAtSpa ? now : null;
 
   try {
     await env.SERENITY_DB.prepare(
       `INSERT INTO bookings
         (id, deposit_id, service_id, service_title, amount_ugx, customer_name,
-         customer_phone, customer_email, booking_date, booking_time, notes, status, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'PENDING_PAYMENT', ?, ?)`
+         customer_phone, customer_email, booking_date, booking_time, notes, status, payment_provider, confirmed_at, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     ).bind(
       bookingId, depositId, service.id, service.title, amount,
-      name, phone, email || null, date, time, notes || null, now, now
+      name, phone, email || null, date, time, notes || null, initialStatus, paymentProvider, confirmedAt, now, now
     ).run();
   } catch (e) {
     if (String(e.message || e).includes("UNIQUE")) {
@@ -764,16 +768,16 @@ async function createBooking(request, env) {
     throw e;
   }
 
-  // No hosted checkout: the deposit is initiated by /api/bookings/:id/pay once
-  // the customer has chosen MTN or Airtel and entered the wallet number.
+  // No hosted checkout: for online payment the deposit is initiated by
+  // /api/bookings/:id/pay once the customer picks MTN or Airtel.
   return json({
     ok: true,
     bookingId,
     depositId,
     amount,
-    status: "PENDING_PAYMENT",
-    paymentRequired: true,
-    expiresAt: new Date(Date.now() + HOLD_TTL_MS).toISOString(),
+    status: initialStatus,
+    paymentRequired: !payAtSpa,
+    ...(payAtSpa ? { paymentMethod: "PAY_AT_SPA" } : { expiresAt: new Date(Date.now() + HOLD_TTL_MS).toISOString() }),
   }, 201);
 }
 

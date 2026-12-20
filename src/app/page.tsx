@@ -555,7 +555,7 @@ export default function Home() {
                                         <a data-contact-telegram href="/booking" class="solox-btn" target="_blank" rel="noopener noreferrer" style="background-color:#229ED9;"><span>Join Telegram</span></a>
                                     </div><!-- /.form-one__control form-one__control--full -->
                                     <div class="form-one__control form-one__control--full">
-                                        <a href="mailto:serenitybookingsug@gmail.com?subject=Appointment%20enquiry" class="solox-btn"><span>Email us</span></a>
+                                        <a href="/booking" class="solox-btn"><span>Book Now</span></a>
                                     </div><!-- /.form-one__control form-one__control--full -->
                                 </div><!-- /.form-one__group -->
                             </div>

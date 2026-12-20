@@ -154,6 +154,30 @@ export default function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
             Open 24 Hours, 7 Days a Week
           </div>
 
+          <Link
+            href="/booking"
+            onClick={onClose}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '8px',
+              padding: '12px',
+              borderRadius: '6px',
+              backgroundColor: '#c2a74e',
+              color: '#0e1317',
+              fontWeight: 800,
+              fontSize: '13px',
+              textTransform: 'uppercase',
+              textDecoration: 'none',
+              letterSpacing: '1px',
+              marginBottom: '10px',
+            }}
+          >
+            <i className="fas fa-calendar-check" style={{ fontSize: '15px' }}></i>
+            Book Now
+          </Link>
+
           <a
             href={telegramUrl}
             target="_blank"

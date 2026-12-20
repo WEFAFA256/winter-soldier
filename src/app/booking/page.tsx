@@ -253,11 +253,11 @@ function BookingFormInner() {
   const searchParams = useSearchParams();
   const initialService = searchParams.get("service") || searchParams.get("serviceName") || "";
   const initialImage = searchParams.get("image") || searchParams.get("img") || "";
-  const { whatsappLink } = useSiteContact();
+  const { telegramUrl } = useSiteContact();
 
   const [passedImage, setPassedImage] = useState(initialImage);
   const [drawerOpen, setDrawerOpen] = useState(false);
-  // `submitted` means the payment is CONFIRMED and the QR pass may be shown.
+  // `submitted` means the booking is CONFIRMED (either Pay at Spa or verified PawaPay) and the QR pass may be shown.
   // `paymentStarted` only means the prompt was sent; the form stays visible
   // until the Worker reports a confirmed payment.
   const [submitted, setSubmitted] = useState(false);
@@ -272,6 +272,7 @@ function BookingFormInner() {
     date: string;
     time: string;
     notes: string;
+    paymentMethod?: "PAY_AT_SPA" | "ONLINE";
   } | null>(null);
 
   const [form, setForm] = useState({
@@ -516,35 +517,101 @@ function BookingFormInner() {
     setForm((prev) => ({ ...prev, [name]: value }));
   }
 
-  // First tap only reveals the payment controls on this page. No booking and
-  // no payment request is made until the customer confirms the wallet number.
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    if (paying) return;
-    setPayError("");
-    setPaymentNotice("");
+  const [payingAtSpa, setPayingAtSpa] = useState(false);
+
+  function validateBookingForm(): boolean {
     if (!form.name.trim() || !form.phone.trim() || !form.service || !form.date || !form.time) {
       setPayError("Please fill in all required fields (Name, Phone, Service, Date, Time).");
-      return;
+      return false;
     }
     if (form.name.trim().length < 2) {
       setPayError("Please enter your full name.");
-      return;
+      return false;
     }
     if (!selectedService) {
       setPayError("Choose a treatment from the list.");
-      return;
+      return false;
     }
     const hhmm = to24Hour(form.time);
     if (form.date === getTodayString() && slotMinutes(hhmm) < kampalaNow().minutes + MIN_LEAD_MINUTES) {
       setPayError("That time has already passed today. Choose a later slot.");
-      return;
+      return false;
     }
     if (takenSlots.includes(hhmm)) {
       setPayError("That time slot is already taken. Pick another time.");
-      return;
+      return false;
     }
+    return true;
+  }
+
+  // First tap only reveals the online payment controls on this page. No booking and
+  // no payment request is made until the customer confirms the wallet number.
+  function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (paying || payingAtSpa) return;
+    setPayError("");
+    setPaymentNotice("");
+    if (!validateBookingForm()) return;
     setPaymentOpen((open) => !open);
+  }
+
+  async function handlePayAtSpa() {
+    if (paying || payingAtSpa || paymentStarted) return;
+    setPayError("");
+    setPaymentNotice("");
+    setPaymentOpen(false);
+    if (!validateBookingForm() || !selectedService) return;
+
+    setPayingAtSpa(true);
+    try {
+      const createdRes = await fetch(`${PAY_API}/api/bookings`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          serviceId: selectedService.id,
+          serviceTitle: selectedService.name,
+          serviceCategory: selectedService.categoryKey,
+          name: form.name.trim(),
+          phone: form.phone.trim(),
+          email: form.email.trim(),
+          date: form.date,
+          time: to24Hour(form.time),
+          notes: form.notes.trim(),
+          payAtSpa: true,
+        }),
+      });
+      const created = await createdRes.json();
+      if (!createdRes.ok || !created.bookingId) {
+        throw new Error(created.error || "Could not reserve your slot. Please try again.");
+      }
+
+      const finalAmount = Number(created.amount) || selectedService.price;
+      setBookingSummary({
+        id: created.bookingId,
+        name: form.name.trim(),
+        phone: form.phone.trim(),
+        email: form.email.trim(),
+        service: selectedService.name,
+        price: finalAmount,
+        date: form.date,
+        time: form.time,
+        notes: form.notes.trim(),
+        paymentMethod: "PAY_AT_SPA",
+      });
+      setPaymentStatus("CONFIRMED");
+      setPaymentNotice("Booking confirmed. Pay at the spa upon arrival.");
+      setSubmitted(true);
+      posthog.capture("booking_confirmed", {
+        service: selectedService.name,
+        category: selectedService.category,
+        amount: finalAmount,
+        payment_method: "pay_at_spa",
+      });
+    } catch (err) {
+      setPayError(err instanceof Error ? err.message : "Could not reserve your appointment. Please try again.");
+    } finally {
+      setPayingAtSpa(false);
+    }
   }
 
   async function handlePay() {
@@ -748,7 +815,7 @@ function BookingFormInner() {
         `Amount: UGX ${bookingSummary.price.toLocaleString()}`,
         `Date: ${bookingSummary.date}`,
         `Time: ${bookingSummary.time}`,
-        `Payment: MTN/Airtel MoMo (PawaPay)`,
+        `Payment: ${bookingSummary.paymentMethod === "PAY_AT_SPA" ? "Pay at Spa (on arrival)" : "MTN/Airtel MoMo (PawaPay)"}`,
       ].join("\n");
 
       QRCode.toCanvas(
@@ -778,26 +845,9 @@ function BookingFormInner() {
     a.click();
   }
 
-  function openWhatsAppWithSummary() {
+  function openTelegramWithSummary() {
     if (!bookingSummary) return;
-    // Send ONLY the reference (plus enough context for the spa to identify the
-    // booking). Never put the client's name, phone, email or notes into a wa.me
-    // URL: it leaks PII into WhatsApp's servers, browser history and logs.
-    // The spa looks the full record up by reference in the admin dashboard.
-    const lines = [
-      `🌿 *Booking enquiry — The Serenity Spa*`,
-      ``,
-      `🔖 *Reference:* ${bookingSummary.id}`,
-      `💆 *Service:* ${bookingSummary.service}`,
-      `📅 *Date:* ${bookingSummary.date}`,
-      `🕐 *Time:* ${bookingSummary.time}`,
-      ``,
-      `_Payment: ${paymentStatus === "CONFIRMED" ? "confirmed" : "awaiting confirmation"}. Please quote the reference._`,
-    ]
-      .filter(Boolean)
-      .join("\n");
-
-    window.open(whatsappLink(lines), "_blank");
+    window.open(telegramUrl, "_blank", "noopener,noreferrer");
   }
 
   function resetBooking() {
@@ -1417,36 +1467,66 @@ function BookingFormInner() {
                       </div>
                     </div>
                   )}
-                  <button
-                    type="submit"
-                    className="serenity-gold-btn"
-                    disabled={paying || paymentStarted}
-                    style={{
-                      width: "100%",
-                      padding: "16px",
-                      borderRadius: "8px",
-                      fontSize: "14px",
-                      fontWeight: 800,
-                      letterSpacing: "1.5px",
-                      textTransform: "uppercase",
-                      cursor: paying || paymentStarted ? "wait" : "pointer",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      gap: "10px",
-                      opacity: paying || paymentStarted ? 0.7 : 1,
-                    }}
-                  >
-                    <i className={paymentOpen ? "fas fa-chevron-up" : "fas fa-mobile-alt"} style={{ fontSize: "16px" }}></i>
-                    {paymentStarted
-                      ? "Waiting for payment confirmation…"
-                      : paymentOpen
-                        ? "Hide payment options"
-                        : "Pay with MTN / Airtel Money"}
-                  </button>
+                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }} className="form-row">
+                    <button
+                      type="button"
+                      onClick={handlePayAtSpa}
+                      disabled={paying || payingAtSpa || paymentStarted}
+                      style={{
+                        width: "100%",
+                        padding: "16px 14px",
+                        borderRadius: "8px",
+                        fontSize: "13px",
+                        fontWeight: 800,
+                        letterSpacing: "1.2px",
+                        textTransform: "uppercase",
+                        cursor: payingAtSpa ? "wait" : paying || paymentStarted ? "not-allowed" : "pointer",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        gap: "8px",
+                        backgroundColor: "transparent",
+                        color: "#c2a74e",
+                        border: "1.5px solid #c2a74e",
+                        opacity: paying || payingAtSpa || paymentStarted ? 0.7 : 1,
+                        transition: "background-color 0.2s ease",
+                      }}
+                    >
+                      <i className="fas fa-spa" style={{ fontSize: "15px" }}></i>
+                      {payingAtSpa ? "Booking…" : "Pay at Spa"}
+                    </button>
+
+                    <button
+                      type="submit"
+                      className="serenity-gold-btn"
+                      disabled={paying || payingAtSpa || paymentStarted}
+                      style={{
+                        width: "100%",
+                        padding: "16px 14px",
+                        borderRadius: "8px",
+                        fontSize: "13px",
+                        fontWeight: 800,
+                        letterSpacing: "1.2px",
+                        textTransform: "uppercase",
+                        cursor: paying || paymentStarted ? "wait" : payingAtSpa ? "not-allowed" : "pointer",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        gap: "8px",
+                        opacity: paying || payingAtSpa || paymentStarted ? 0.7 : 1,
+                      }}
+                    >
+                      <i className={paymentOpen ? "fas fa-chevron-up" : "fas fa-mobile-alt"} style={{ fontSize: "15px" }}></i>
+                      {paymentStarted
+                        ? "Awaiting Payment…"
+                        : paymentOpen
+                          ? "Hide MoMo"
+                          : "Pay Online"}
+                    </button>
+                  </div>
 
                   <p style={{ fontSize: "12px", color: "#6b7280", textAlign: "center", margin: "12px 0 0" }}>
-                    Secure on-page payment via PawaPay • MTN MoMo &amp; Airtel Money • Confirmed only after payment
+                    Reserve now &amp; pay on arrival at the spa, or pay online via MTN MoMo &amp; Airtel Money
                   </p>
                 </form>
               </div>
@@ -1505,13 +1585,13 @@ function BookingFormInner() {
                   }}
                 >
                   <h4 style={{ fontFamily: "Cormorant, serif", fontSize: "1.2rem", color: "#c2a74e", margin: "0 0 10px 0" }}>
-                    Prefer WhatsApp Direct?
+                    Prefer Telegram Direct?
                   </h4>
                   <p style={{ color: "#c4cfde", fontSize: "12px", lineHeight: 1.5, margin: "0 0 14px 0" }}>
-                    Speak directly with our front-desk therapist right now for immediate confirmation or custom requests.
+                    Speak directly with our front-desk team on Telegram right now for immediate confirmation or custom requests.
                   </p>
                   <a
-                    href={whatsappLink()}
+                    href={telegramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{
@@ -1521,15 +1601,15 @@ function BookingFormInner() {
                       gap: "8px",
                       padding: "12px",
                       borderRadius: "6px",
-                      backgroundColor: "#25D366",
+                      backgroundColor: "#229ED9",
                       color: "#fff",
                       fontWeight: 700,
                       fontSize: "13px",
                       textDecoration: "none",
                     }}
                   >
-                    <i className="fab fa-whatsapp" style={{ fontSize: "16px" }}></i>
-                    Book via WhatsApp
+                    <i className="fab fa-telegram" style={{ fontSize: "16px" }}></i>
+                    Book via Telegram
                   </a>
                 </div>
               </div>
@@ -1697,19 +1777,25 @@ function BookingFormInner() {
                     </div>
                   )}
 
-                  <p style={{ fontSize: "12px", color: "#9ca3af", textAlign: "center", margin: "0 0 16px" }}>
-                    Your booking is confirmed automatically once PawaPay verifies your payment.{" "}
-                    <a
-                      href={`${PAY_API}/return?booking=${encodeURIComponent(bookingSummary.id)}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={{ color: "#c2a74e", textDecoration: "underline" }}
-                    >
-                      Open live status page
-                    </a>
-                  </p>
+                  {bookingSummary.paymentMethod === "PAY_AT_SPA" ? (
+                    <p style={{ fontSize: "12px", color: "#9ca3af", textAlign: "center", margin: "0 0 16px" }}>
+                      Your appointment slot is reserved. Payment of <strong>{formatPrice(bookingSummary.price)}</strong> will be collected at the spa upon arrival.
+                    </p>
+                  ) : (
+                    <p style={{ fontSize: "12px", color: "#9ca3af", textAlign: "center", margin: "0 0 16px" }}>
+                      Your booking is confirmed automatically once PawaPay verifies your payment.{" "}
+                      <a
+                        href={`${PAY_API}/return?booking=${encodeURIComponent(bookingSummary.id)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{ color: "#c2a74e", textDecoration: "underline" }}
+                      >
+                        Open live status page
+                      </a>
+                    </p>
+                  )}
 
-                  {/* Actions: Download QR Pass, Send to WhatsApp, or New Booking */}
+                  {/* Actions: Download QR Pass, Message on Telegram, or New Booking */}
                   <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "14px", marginBottom: "16px" }} className="action-row">
                     <button
                       onClick={downloadQRCode}
@@ -1731,7 +1817,7 @@ function BookingFormInner() {
                     </button>
 
                     <button
-                      onClick={openWhatsAppWithSummary}
+                      onClick={openTelegramWithSummary}
                       style={{
                         padding: "14px",
                         borderRadius: "8px",
@@ -1743,13 +1829,13 @@ function BookingFormInner() {
                         alignItems: "center",
                         justifyContent: "center",
                         gap: "8px",
-                        backgroundColor: "#25D366",
+                        backgroundColor: "#229ED9",
                         color: "#fff",
                         border: "none",
                       }}
                     >
-                      <i className="fab fa-whatsapp" style={{ fontSize: "16px" }}></i>
-                      Send Copy to WhatsApp
+                      <i className="fab fa-telegram" style={{ fontSize: "16px" }}></i>
+                      Message on Telegram
                     </button>
                   </div>
 

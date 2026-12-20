@@ -1,12 +1,13 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useSiteContact } from './ContactProvider';
 
 export default function FloatingContactButtons() {
   const pathname = usePathname();
-  const { phoneHref, emailHref, telegramUrl, ready } = useSiteContact();
+  const { phoneHref, telegramUrl, ready } = useSiteContact();
 
   if (!ready || pathname?.startsWith('/admin')) {
     return null;
@@ -14,10 +15,12 @@ export default function FloatingContactButtons() {
 
   const socials = [
     {
-      name: 'Email',
-      image: '/assets/email-icon.svg',
-      fallbackImg: '/assets/email-icon.png',
-      url: emailHref,
+      name: 'Book Now',
+      icon: 'fas fa-calendar-check',
+      url: '/booking',
+      background: '#c2a74e',
+      iconColor: '#0e1317',
+      isInternal: true,
       delay: '0s',
     },
     {
@@ -62,56 +65,84 @@ export default function FloatingContactButtons() {
           pointerEvents: 'auto',
         }}
       >
-        {socials.map((social, index) => (
-          <a
-            key={index}
-            href={social.url}
-            target={social.name === 'Email' ? '_self' : '_blank'}
-            rel="noopener noreferrer"
-            title={social.name}
-            className="social-icon"
-            style={{
-              width: '36px',
-              height: '36px',
-              borderRadius: '50%',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              boxShadow: '0 4px 14px rgba(0,0,0,0.4), 0 0 0 2px rgba(194, 167, 78,0.3)',
-              cursor: 'pointer',
-              transition: 'transform 0.3s ease, box-shadow 0.3s ease',
-              animation: `floatBounce 2s infinite ease-in-out ${social.delay}`,
-              overflow: 'hidden',
-              backgroundColor: social.background || '#ffffff',
-              textDecoration: 'none',
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.transform = 'scale(1.22)';
-              e.currentTarget.style.boxShadow = '0 6px 18px rgba(194, 167, 78,0.5)';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.transform = 'scale(1)';
-              e.currentTarget.style.boxShadow = '0 4px 14px rgba(0,0,0,0.4), 0 0 0 2px rgba(194, 167, 78,0.3)';
-            }}
-          >
+        {socials.map((social, index) => {
+          const sharedStyle: React.CSSProperties = {
+            width: '36px',
+            height: '36px',
+            borderRadius: '50%',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            boxShadow: '0 4px 14px rgba(0,0,0,0.4), 0 0 0 2px rgba(194, 167, 78,0.3)',
+            cursor: 'pointer',
+            transition: 'transform 0.3s ease, box-shadow 0.3s ease',
+            animation: `floatBounce 2s infinite ease-in-out ${social.delay}`,
+            overflow: 'hidden',
+            backgroundColor: social.background || '#ffffff',
+            textDecoration: 'none',
+          };
+
+          const content = social.icon ? (
+            <i className={social.icon} style={{ color: social.iconColor || '#ffffff', fontSize: '15px' }} />
+          ) : (
             <img
               src={social.image}
               alt={social.name}
               style={{
-                width: social.name === 'Email' ? '65%' : '100%',
-                height: social.name === 'Email' ? '65%' : '100%',
-                objectFit: social.name === 'Email' ? 'contain' : 'cover',
-                padding: social.name === 'Email' ? '2px' : '0',
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
                 display: 'block',
               }}
-              onError={(e) => {
-                if (social.fallbackImg) {
-                  (e.target as HTMLImageElement).src = social.fallbackImg;
-                }
-              }}
             />
-          </a>
-        ))}
+          );
+
+          if (social.isInternal) {
+            return (
+              <Link
+                key={index}
+                href={social.url}
+                title={social.name}
+                aria-label={social.name}
+                className="social-icon"
+                style={sharedStyle}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.transform = 'scale(1.22)';
+                  e.currentTarget.style.boxShadow = '0 6px 18px rgba(194, 167, 78,0.5)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.transform = 'scale(1)';
+                  e.currentTarget.style.boxShadow = '0 4px 14px rgba(0,0,0,0.4), 0 0 0 2px rgba(194, 167, 78,0.3)';
+                }}
+              >
+                {content}
+              </Link>
+            );
+          }
+
+          return (
+            <a
+              key={index}
+              href={social.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={social.name}
+              aria-label={social.name}
+              className="social-icon"
+              style={sharedStyle}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.transform = 'scale(1.22)';
+                e.currentTarget.style.boxShadow = '0 6px 18px rgba(194, 167, 78,0.5)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.transform = 'scale(1)';
+                e.currentTarget.style.boxShadow = '0 4px 14px rgba(0,0,0,0.4), 0 0 0 2px rgba(194, 167, 78,0.3)';
+              }}
+            >
+              {content}
+            </a>
+          );
+        })}
       </div>
     </>
   );

@@ -250,7 +250,7 @@ function useScrollReveal() {
 export default function ServicesClient({ initialServices }: { initialServices?: Service[] }) {
   // Catalogue paints immediately from SSR R2-backed records, then refreshes live.
   const [services, setServices] = useState<Service[]>(initialServices ?? []);
-  const { phoneHref, phoneDisplay, whatsappDisplay, whatsappLink, locations } = useSiteContact();
+  const { phoneHref, phoneDisplay, telegramUrl, locations } = useSiteContact();
   const [activeMapIndex, setActiveMapIndex] = useState(0);
   const [loading, setLoading] = useState(initialServices === undefined);
   const [activeCategory, setActiveCategory] = useState("all");
@@ -548,12 +548,12 @@ export default function ServicesClient({ initialServices }: { initialServices?: 
                     <i className="fas fa-arrow-right" style={{ fontSize: "15px" }}></i>
                   </Link>
                   <a
-                    href={whatsappLink("Hello The Serenity Spa, I would like to inquire about bespoke VIP packages and private suite bookings.")}
+                    href={telegramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="vip-concierge-link"
                   >
-                    <i className="fab fa-whatsapp" style={{ marginRight: "6px" }}></i>
+                    <i className="fab fa-telegram" style={{ marginRight: "6px" }}></i>
                     Or chat with our concierge
                   </a>
                 </div>
@@ -639,7 +639,7 @@ export default function ServicesClient({ initialServices }: { initialServices?: 
                   </div>
                   <p style={{ color: "#c4cfde", fontSize: "14px", lineHeight: 1.6 }}>
                     Phone: <a href={phoneHref} style={{ color: "#fff", textDecoration: "none" }}>{phoneDisplay || "Call us"}</a><br />
-                    WhatsApp: <a href={whatsappLink()} style={{ color: "#25D366", textDecoration: "none" }}>{whatsappDisplay || "WhatsApp us"}</a>
+                    Telegram: <a href={telegramUrl} target="_blank" rel="noopener noreferrer" style={{ color: "#229ED9", textDecoration: "none", fontWeight: 600 }}>Message us on Telegram</a>
                   </p>
                 </div>
               </div>
@@ -766,7 +766,7 @@ export default function ServicesClient({ initialServices }: { initialServices?: 
                   Kampala’s sanctuary for holistic rejuvenation, luxury hydrotherapy, and authentic massage rituals.
                 </p>
                 <div style={{ display: "flex", gap: "14px", marginTop: "16px" }}>
-                  <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" style={{ color: "#c2a74e", fontSize: "18px" }}><i className="fab fa-whatsapp"></i></a>
+                  <a href={telegramUrl} target="_blank" rel="noopener noreferrer" style={{ color: "#c2a74e", fontSize: "18px" }}><i className="fab fa-telegram"></i></a>
                   <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" style={{ color: "#c2a74e", fontSize: "18px" }}><i className="fab fa-instagram"></i></a>
                   <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" style={{ color: "#c2a74e", fontSize: "18px" }}><i className="fab fa-facebook"></i></a>
                 </div>
