@@ -5,22 +5,22 @@ import JsonLd from "@/components/JsonLd";
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.executiveserenityspa.com").replace(/\/$/, "");
 
 export const metadata: Metadata = {
-  title: "Wellness & Massage Journal | The Serenity Spa",
+  title: "Massage & Wellness Blog | Executive Serenity Spa",
   description:
-    "Massage guides, wellness tips, skincare insights, and spa news from The Serenity Spa in Kampala, Uganda.",
+    "Expert massage guides, stress-relief tips, skincare advice, and wellness articles from Executive Serenity Spa in Kampala, Uganda.",
   alternates: { canonical: "/blog" },
   openGraph: {
     type: "website",
     url: "/blog",
-    title: "Wellness & Massage Journal | The Serenity Spa",
+    title: "Massage & Wellness Blog | Executive Serenity Spa",
     description:
-      "Massage guides, wellness tips, skincare insights, and spa news from The Serenity Spa in Kampala, Uganda.",
-    images: [{ url: "/assets/images/backgrounds/blog-header-bg.jpg", alt: "The Serenity Spa Wellness Journal" }],
+      "Expert massage guides, stress-relief tips, skincare advice, and wellness articles from Executive Serenity Spa in Kampala.",
+    images: [{ url: "/assets/images/backgrounds/blog-header-bg.jpg", alt: "Executive Serenity Spa Wellness Journal" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Wellness & Massage Journal | The Serenity Spa",
-    description: "Massage guides, wellness tips and spa news from The Serenity Spa.",
+    title: "Massage & Wellness Blog | Executive Serenity Spa",
+    description: "Massage guides, wellness tips and spa news from Executive Serenity Spa.",
   },
 };
 

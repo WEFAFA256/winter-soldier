@@ -7,9 +7,9 @@ import { splitServiceCatalog, parseServicePrice, isRealServiceTitle } from "@/li
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.executiveserenityspa.com").replace(/\/$/, "");
 
 export const metadata: Metadata = {
-  title: "VIP Spa Packages & 4-Hands Massage in Kampala | The Serenity Spa",
+  title: "VIP Spa Packages in Kampala | Executive Serenity Spa",
   description:
-    "Indulge in luxury VIP spa packages, 4-hands & 6-hands massage rituals, tantra sessions, and private executive suites at The Serenity Spa in Kampala.",
+    "Luxury VIP spa packages, 4-hands & 6-hands massage rituals, and private executive suites in Kampala. Open 24/7 — book online or pay at the spa.",
   keywords: [
     "VIP spa packages Kampala",
     "4 hands massage Kampala",
@@ -22,14 +22,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "/vip-packages",
-    title: "VIP Spa Packages & Private Suites in Kampala | The Serenity Spa",
+    title: "VIP Spa Packages in Kampala | Executive Serenity Spa",
     description:
-      "Indulge in luxury VIP spa packages, 4-hands & 6-hands massage rituals, and private executive suites at The Serenity Spa in Kampala.",
-    images: [{ url: "/assets/images/backgrounds/slider-2-2.jpg", alt: "The Serenity Spa VIP Packages" }],
+      "Luxury VIP spa packages, 4-hands & 6-hands massage rituals, and private executive suites in Kampala.",
+    images: [{ url: "/assets/images/backgrounds/slider-2-2.jpg", alt: "Executive Serenity Spa VIP Packages" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "VIP Spa Packages & Private Suites | The Serenity Spa",
+    title: "VIP Spa Packages in Kampala | Executive Serenity Spa",
     description: "Premium VIP spa packages and private sessions in Kampala.",
   },
 };

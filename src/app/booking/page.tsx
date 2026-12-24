@@ -52,11 +52,12 @@ const SERVICES = [
 ];
 
 const TIME_SLOTS = [
-  "09:00 AM", "10:00 AM", "11:00 AM",
-  "12:00 PM", "01:00 PM", "02:00 PM",
-  "03:00 PM", "04:00 PM", "05:00 PM",
-  "06:00 PM", "07:00 PM", "08:00 PM",
-  "09:00 PM", "10:00 PM",
+  "12:00 AM", "01:00 AM", "02:00 AM", "03:00 AM",
+  "04:00 AM", "05:00 AM", "06:00 AM", "07:00 AM",
+  "08:00 AM", "09:00 AM", "10:00 AM", "11:00 AM",
+  "12:00 PM", "01:00 PM", "02:00 PM", "03:00 PM",
+  "04:00 PM", "05:00 PM", "06:00 PM", "07:00 PM",
+  "08:00 PM", "09:00 PM", "10:00 PM", "11:00 PM",
 ];
 
 const EMAIL = "serenitybookingsug@gmail.com";
@@ -253,7 +254,11 @@ function BookingFormInner() {
   const searchParams = useSearchParams();
   const initialService = searchParams.get("service") || searchParams.get("serviceName") || "";
   const initialImage = searchParams.get("image") || searchParams.get("img") || "";
-  const { telegramUrl } = useSiteContact();
+  const { telegramUrl, locations } = useSiteContact();
+  const branchOptions = [
+    ...locations.map((loc) => loc.name).filter(Boolean),
+    "Mobile / Outcall — Anywhere in Kampala",
+  ];
 
   const [passedImage, setPassedImage] = useState(initialImage);
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -268,6 +273,7 @@ function BookingFormInner() {
     phone: string;
     email: string;
     service: string;
+    branch: string;
     price: number;
     date: string;
     time: string;
@@ -280,6 +286,7 @@ function BookingFormInner() {
     phone: "",
     email: "",
     service: initialService,
+    branch: "",
     date: "",
     time: "",
     notes: "",
@@ -520,8 +527,8 @@ function BookingFormInner() {
   const [payingAtSpa, setPayingAtSpa] = useState(false);
 
   function validateBookingForm(): boolean {
-    if (!form.name.trim() || !form.phone.trim() || !form.service || !form.date || !form.time) {
-      setPayError("Please fill in all required fields (Name, Phone, Service, Date, Time).");
+    if (!form.name.trim() || !form.phone.trim() || !form.service || !form.branch || !form.date || !form.time) {
+      setPayError("Please fill in all required fields (Name, Phone, Service, Branch, Date, Time).");
       return false;
     }
     if (form.name.trim().length < 2) {
@@ -542,6 +549,13 @@ function BookingFormInner() {
       return false;
     }
     return true;
+  }
+
+  function composeNotesWithBranch(): string {
+    const parts = [];
+    if (form.branch.trim()) parts.push(`Branch: ${form.branch.trim()}`);
+    if (form.notes.trim()) parts.push(form.notes.trim());
+    return parts.join(" | ");
   }
 
   // First tap only reveals the online payment controls on this page. No booking and
@@ -576,7 +590,7 @@ function BookingFormInner() {
           email: form.email.trim(),
           date: form.date,
           time: to24Hour(form.time),
-          notes: form.notes.trim(),
+          notes: composeNotesWithBranch(),
           payAtSpa: true,
         }),
       });
@@ -592,6 +606,7 @@ function BookingFormInner() {
         phone: form.phone.trim(),
         email: form.email.trim(),
         service: selectedService.name,
+        branch: form.branch,
         price: finalAmount,
         date: form.date,
         time: form.time,
@@ -656,7 +671,7 @@ function BookingFormInner() {
           email: form.email.trim(),
           date: form.date,
           time: to24Hour(form.time),
-          notes: form.notes.trim(),
+          notes: composeNotesWithBranch(),
         }),
       });
       const created = await createdRes.json();
@@ -684,10 +699,12 @@ function BookingFormInner() {
         phone: form.phone.trim(),
         email: form.email.trim(),
         service: selectedService.name,
+        branch: form.branch,
         price: Number(created.amount) || selectedService.price,
         date: form.date,
         time: form.time,
         notes: form.notes.trim(),
+        paymentMethod: "ONLINE",
       });
       setPaymentStatus("PENDING_PAYMENT");
       setPaymentNotice(
@@ -807,11 +824,12 @@ function BookingFormInner() {
   useEffect(() => {
     if (submitted && bookingSummary && canvasRef.current) {
       const qrData = [
-        `THE SERENITY SPA KAMPALA`,
+        `EXECUTIVE SERENITY SPA KAMPALA`,
         `BOOKING REFERENCE`,
         `Booking ID: ${bookingSummary.id}`,
         `Client: ${bookingSummary.name}`,
         `Service: ${bookingSummary.service}`,
+        ...(bookingSummary.branch ? [`Branch: ${bookingSummary.branch}`] : []),
         `Amount: UGX ${bookingSummary.price.toLocaleString()}`,
         `Date: ${bookingSummary.date}`,
         `Time: ${bookingSummary.time}`,
@@ -863,7 +881,7 @@ function BookingFormInner() {
     setProvider(null);
     setPayPhone("");
     setTakenSlots([]);
-    setForm({ name: "", phone: "", email: "", service: initialService, date: "", time: "", notes: "" });
+    setForm({ name: "", phone: "", email: "", service: initialService, branch: "", date: "", time: "", notes: "" });
   }
 
   return (
@@ -1145,6 +1163,26 @@ function BookingFormInner() {
                         </button>
                       </div>
                     )}
+                  </div>
+
+                  {/* Branch / Location Selection */}
+                  <div style={{ marginBottom: "18px" }}>
+                    <label htmlFor="booking-branch" style={labelStyle}>Branch / Location *</label>
+                    <select
+                      id="booking-branch"
+                      style={{ ...inputStyle, cursor: "pointer" }}
+                      name="branch"
+                      value={form.branch}
+                      onChange={handleChange}
+                      required
+                    >
+                      <option value="">— Select Branch / Location —</option>
+                      {branchOptions.map((b) => (
+                        <option key={b} value={b} style={{ backgroundColor: "#161c22", color: "#ffffff" }}>
+                          {b}
+                        </option>
+                      ))}
+                    </select>
                   </div>
 
                   {/* Date + Time */}
@@ -1721,6 +1759,12 @@ function BookingFormInner() {
                           <span style={{ color: "#9ca3af" }}>Therapy / Package:</span>
                           <strong style={{ color: "#c2a74e" }}>{bookingSummary.service}</strong>
                         </div>
+                        {bookingSummary.branch && (
+                          <div style={{ display: "flex", justifyContent: "space-between", borderBottom: "1px solid rgba(255,255,255,0.06)", paddingBottom: "8px" }}>
+                            <span style={{ color: "#9ca3af" }}>Branch / Location:</span>
+                            <strong style={{ color: "#ffffff", textAlign: "right" }}>{bookingSummary.branch}</strong>
+                          </div>
+                        )}
                         <div style={{ display: "flex", justifyContent: "space-between", borderBottom: "1px solid rgba(255,255,255,0.06)", paddingBottom: "8px" }}>
                           <span style={{ color: "#9ca3af" }}>Total Amount:</span>
                           <strong style={{ color: "#25D366", fontSize: "14px" }}>{formatPrice(bookingSummary.price)}</strong>
@@ -1733,13 +1777,17 @@ function BookingFormInner() {
                           <span style={{ color: "#9ca3af" }}>Payment Status:</span>
                           <span
                             style={{
-                              color: paymentStatus === "CONFIRMED" ? "#25D366" : "#f59e0b",
+                              color: bookingSummary.paymentMethod === "PAY_AT_SPA" ? "#c2a74e" : paymentStatus === "CONFIRMED" ? "#25D366" : "#f59e0b",
                               fontWeight: 700,
-                              backgroundColor: paymentStatus === "CONFIRMED" ? "rgba(37,211,102,0.12)" : "rgba(245,158,11,0.12)",
+                              backgroundColor: bookingSummary.paymentMethod === "PAY_AT_SPA" ? "rgba(194,167,78,0.15)" : paymentStatus === "CONFIRMED" ? "rgba(37,211,102,0.12)" : "rgba(245,158,11,0.12)",
                               padding: "2px 8px", borderRadius: "4px", fontSize: "11px",
                             }}
                           >
-                            {paymentStatus === "CONFIRMED" ? "Paid & Confirmed" : "Awaiting Mobile Money Payment"}
+                            {bookingSummary.paymentMethod === "PAY_AT_SPA"
+                              ? "Confirmed (Pay at Spa)"
+                              : paymentStatus === "CONFIRMED"
+                                ? "Paid & Confirmed"
+                                : "Awaiting Mobile Money Payment"}
                           </span>
                         </div>
                       </div>

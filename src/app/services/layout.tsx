@@ -7,9 +7,9 @@ import { splitServiceCatalog, parseServicePrice, isRealServiceTitle } from "@/li
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.executiveserenityspa.com").replace(/\/$/, "");
 
 export const metadata: Metadata = {
-  title: "Massage & Wellness Services in Kampala | The Serenity Spa",
+  title: "Massage & Spa Services in Kampala | Executive Serenity Spa",
   description:
-    "Explore Swedish massage, deep tissue therapy, hot stone massage, aromatherapy, body scrubs, sports massage, and couples packages at The Serenity Spa in Mengo & Sir Apollo Kaggwa Rd, Kampala.",
+    "Swedish, deep tissue, hot stone, aromatherapy, body scrubs & couples massage in Mengo and Sir Apollo Kaggwa Rd, Kampala. Open 24/7.",
   keywords: [
     "massage services Kampala",
     "Swedish massage Kampala",
@@ -25,15 +25,15 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "/services",
-    title: "Massage & Wellness Services in Kampala | The Serenity Spa",
+    title: "Massage & Spa Services in Kampala | Executive Serenity Spa",
     description:
-      "Explore Swedish, deep tissue, hot stone, aromatherapy, body scrub, and couples massage packages at The Serenity Spa in Kampala.",
-    images: [{ url: "/assets/images/backgrounds/services-header-bg.jpg", alt: "The Serenity Spa Services" }],
+      "Swedish, deep tissue, hot stone, aromatherapy, body scrubs & couples massage in Kampala. Open 24/7.",
+    images: [{ url: "/assets/images/backgrounds/services-header-bg.jpg", alt: "Executive Serenity Spa Services" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Massage & Wellness Services in Kampala | The Serenity Spa",
-    description: "Explore massage, body care and spa packages at The Serenity Spa in Kampala.",
+    title: "Massage & Spa Services in Kampala | Executive Serenity Spa",
+    description: "Explore massage, body care and spa packages at Executive Serenity Spa in Kampala.",
   },
 };
 
@@ -114,10 +114,10 @@ export default async function Layout({ children }: { children: React.ReactNode }
       },
       {
         "@type": "Question",
-        name: "How can I book and pay for a massage at The Serenity Spa?",
+        name: "How can I book and pay for a massage at Executive Serenity Spa?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "You can book online in minutes at executiveserenityspa.com/booking and pay securely via MTN MoMo or Airtel Money, or message us directly on WhatsApp.",
+          text: "You can book online at executiveserenityspa.com/booking and choose Pay at Spa or pay online via MTN MoMo or Airtel Money. You can also call or message us on Telegram.",
         },
       },
       {

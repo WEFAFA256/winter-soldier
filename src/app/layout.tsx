@@ -13,10 +13,22 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.executiveseren
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: "Executive Serenity Spa",
-  title: "Executive Serenity Spa | Luxury Massage & Wellness Center in Kampala",
+  title: "Executive Serenity Spa | Luxury Massage in Kampala",
   description:
-    "The Serenity Spa is Kampala's premier 24-hour luxury day spa in Mengo & Sir Apollo Kaggwa Rd. Book Swedish, deep tissue, hot stone, aromatherapy, couples, VIP, and mobile massage in Uganda.",
+    "24-hour luxury spa in Mengo & Sir Apollo Kaggwa Rd, Kampala. Book Swedish, deep tissue, hot stone, couples, VIP & mobile massage online or pay at the spa.",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   keywords: [
+    "Executive Serenity Spa Kampala",
     "The Serenity Spa Kampala",
     "luxury spa in Kampala",
     "massage in Kampala",
@@ -40,20 +52,24 @@ export const metadata: Metadata = {
     locale: "en_UG",
     siteName: "Executive Serenity Spa",
     url: SITE_URL,
-    title: "Executive Serenity Spa | Luxury Massage & Wellness Center in Kampala",
+    title: "Executive Serenity Spa | Luxury Massage in Kampala",
     description:
-      "Kampala's premier 24-hour luxury spa offering Swedish, deep tissue, hot stone, aromatherapy, body scrubs, VIP packages, and mobile massage across Mengo, Kololo, Nakasero & Greater Kampala.",
+      "24-hour luxury spa in Kampala offering Swedish, deep tissue, hot stone, aromatherapy, VIP packages & mobile massage across Greater Kampala.",
     // Search / social results show the actual site logo, not a placeholder.
     images: [
       {
-        url: "/assets/logo.jpg",
-        width: 320,
-        height: 320,
-        alt: "The Serenity Spa",
+        url: "/assets/images/about/about-massage.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Executive Serenity Spa — Luxury Massage in Kampala",
       },
     ],
   },
   twitter: { card: "summary_large_image" },
+  other: {
+    "geo.region": "UG-C",
+    "geo.placename": "Kampala",
+  },
   icons: {
     icon: [
       { url: "/assets/images/favicons/favicon-48x48.png", sizes: "48x48", type: "image/png" },
@@ -84,18 +100,11 @@ export default function RootLayout({
           rel="stylesheet"
         />
 
-        {/* Vendor CSS must be discovered in <head> so the first paint is already
-            the dark themed page instead of a white/8px-margin browser default. */}
+        {/* Core vendor CSS only (unused plugin stylesheets removed for faster mobile load) */}
         <link rel="stylesheet" href="/assets/vendors/bootstrap/css/bootstrap.min.css" />
-        <link rel="stylesheet" href="/assets/vendors/bootstrap-select/bootstrap-select.min.css" />
         <link rel="stylesheet" href="/assets/vendors/animate/animate.min.css" />
         <link rel="stylesheet" href="/assets/vendors/fontawesome/css/all.min.css" />
-        <link rel="stylesheet" href="/assets/vendors/jquery-ui/jquery-ui.css" />
         <link rel="stylesheet" href="/assets/vendors/jarallax/jarallax.css" />
-        <link rel="stylesheet" href="/assets/vendors/jquery-magnific-popup/jquery.magnific-popup.css" />
-        <link rel="stylesheet" href="/assets/vendors/nouislider/nouislider.min.css" />
-        <link rel="stylesheet" href="/assets/vendors/nouislider/nouislider.pips.css" />
-        <link rel="stylesheet" href="/assets/vendors/tiny-slider/tiny-slider.css" />
         <link rel="stylesheet" href="/assets/vendors/solox-icons/style.css" />
         <link rel="stylesheet" href="/assets/vendors/owl-carousel/css/owl.carousel.min.css" />
         <link rel="stylesheet" href="/assets/vendors/owl-carousel/css/owl.theme.default.min.css" />
@@ -129,6 +138,11 @@ export default function RootLayout({
               priceRange: "UGX 100,000 - UGX 1,200,000",
               currenciesAccepted: "UGX",
               paymentAccepted: "MTN MoMo, Airtel Money, Cash",
+              geo: {
+                "@type": "GeoCoordinates",
+                latitude: 0.3136,
+                longitude: 32.5811,
+              },
               knowsAbout: [
                 "Swedish Massage",
                 "Deep Tissue Massage",

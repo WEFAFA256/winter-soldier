@@ -41,8 +41,14 @@ function PostHogTracker() {
       const link = (e.target as HTMLElement | null)?.closest?.("a");
       if (!link) return;
       const href = link.getAttribute("href") || "";
-      if (href.includes("wa.me") || href.includes("whatsapp")) {
+      if (href.startsWith("tel:")) {
+        posthog.capture("phone_call_clicked", { href, page: pathname });
+      } else if (href.includes("t.me/") || href.includes("telegram")) {
+        posthog.capture("telegram_clicked", { href, page: pathname });
+      } else if (href.includes("wa.me") || href.includes("whatsapp")) {
         posthog.capture("whatsapp_clicked", { href, page: pathname });
+      } else if (href === "/booking" || href.startsWith("/booking?")) {
+        posthog.capture("booking_cta_clicked", { href, page: pathname });
       }
     };
     document.addEventListener("click", onClick, true);

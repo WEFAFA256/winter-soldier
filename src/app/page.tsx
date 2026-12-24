@@ -18,6 +18,7 @@ function HomeContactSlots() {
 
     const setText = (selector: string, value: string) => {
       root.querySelectorAll<HTMLElement>(selector).forEach((el) => {
+        if (el.querySelector("span, i")) return;
         el.textContent = value;
       });
     };
@@ -334,18 +335,19 @@ export default function Home() {
                 <div class="item hero-intro-slide">
                     <div class="main-slider-two__item">
                         <div class="main-slider-two__bg">
-                            <img src="/assets/images/backgrounds/slider-2-1.jpg" alt="The Serenity Spa luxury wellness center in Kampala" />
-                            <img src="/assets/images/backgrounds/slider-2-1.jpg" alt="" />
+                            <img src="/assets/images/backgrounds/slider-2-1.jpg" alt="Executive Serenity Spa luxury massage center in Kampala" fetchpriority="high" decoding="async" />
+                            <img src="/assets/images/backgrounds/slider-2-1.jpg" alt="" fetchpriority="high" decoding="async" />
                         </div>
                         <div class="container">
                             <div class="row">
                                 <div class="col-md-12 text-center">
                                     <div class="main-slider-two__content">
-                                        <h5 class="main-slider-two__sub-title">Place of your beauty</h5>
+                                        <h5 class="main-slider-two__sub-title">24-Hour Luxury Massage &amp; Wellness in Kampala</h5>
                                         <!-- slider-sub-title -->
-                                        <h1 class="main-slider-two__title">The Serenity Spa</h1><!-- slider-title -->
-                                        <div class="main-slider-two__btn" data-hero-intro-end>
-                                            <a href="/services" class="solox-btn solox-btn--base"><span>Discover more</span></a><!-- slider-btn -->
+                                        <h1 class="main-slider-two__title">Executive Serenity Spa</h1><!-- slider-title -->
+                                        <div class="main-slider-two__btn" data-hero-intro-end style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+                                            <a href="/booking" class="solox-btn solox-btn--base"><span>Book Now</span></a><!-- slider-btn -->
+                                            <a data-contact-phone href="/booking" class="solox-btn" style="border:1.5px solid #c2a74e;background:rgba(14,19,23,0.65);color:#fff;"><span><i class="fas fa-phone-alt" style="margin-right:7px;"></i>Call Us</span></a>
                                         </div>
                                     </div>
                                 </div>
@@ -356,18 +358,19 @@ export default function Home() {
                 <div class="item">
                     <div class="main-slider-two__item">
                         <div class="main-slider-two__bg">
-                            <img src="/assets/images/backgrounds/slider-2-2.jpg" alt="The Serenity Spa massage suites in Kampala" />
-                            <img src="/assets/images/backgrounds/slider-2-2.jpg" alt="" />
+                            <img src="/assets/images/backgrounds/slider-2-2.jpg" alt="Executive Serenity Spa private massage suites in Kampala" loading="lazy" decoding="async" />
+                            <img src="/assets/images/backgrounds/slider-2-2.jpg" alt="" loading="lazy" decoding="async" />
                         </div>
                         <div class="container">
                             <div class="row">
                                 <div class="col-md-12 text-center">
                                     <div class="main-slider-two__content">
-                                        <h5 class="main-slider-two__sub-title">Place of your beauty</h5>
+                                        <h5 class="main-slider-two__sub-title">24-Hour Luxury Massage &amp; Wellness in Kampala</h5>
                                         <!-- slider-sub-title -->
-                                        <h2 class="main-slider-two__title">The Serenity Spa</h2><!-- slider-title -->
-                                        <div class="main-slider-two__btn">
-                                            <a href="/services" class="solox-btn solox-btn--base"><span>Discover more</span></a><!-- slider-btn -->
+                                        <h2 class="main-slider-two__title">Executive Serenity Spa</h2><!-- slider-title -->
+                                        <div class="main-slider-two__btn" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+                                            <a href="/booking" class="solox-btn solox-btn--base"><span>Book Now</span></a><!-- slider-btn -->
+                                            <a data-contact-phone href="/booking" class="solox-btn" style="border:1.5px solid #c2a74e;background:rgba(14,19,23,0.65);color:#fff;"><span><i class="fas fa-phone-alt" style="margin-right:7px;"></i>Call Us</span></a>
                                         </div>
                                     </div>
                                 </div>
@@ -378,18 +381,19 @@ export default function Home() {
                 <div class="item">
                     <div class="main-slider-two__item">
                         <div class="main-slider-two__bg">
-                            <img src="/assets/images/backgrounds/slider-2-3.jpg" alt="Holistic spa therapy at The Serenity Spa" />
-                            <img src="/assets/images/backgrounds/slider-2-3.jpg" alt="" />
+                            <img src="/assets/images/backgrounds/slider-2-3.jpg" alt="Holistic massage and spa therapy in Kampala" loading="lazy" decoding="async" />
+                            <img src="/assets/images/backgrounds/slider-2-3.jpg" alt="" loading="lazy" decoding="async" />
                         </div>
                         <div class="container">
                             <div class="row">
                                 <div class="col-md-12 text-center">
                                     <div class="main-slider-two__content">
-                                        <h5 class="main-slider-two__sub-title">Place of your beauty</h5>
+                                        <h5 class="main-slider-two__sub-title">24-Hour Luxury Massage &amp; Wellness in Kampala</h5>
                                         <!-- slider-sub-title -->
-                                        <h2 class="main-slider-two__title">The Serenity Spa</h2><!-- slider-title -->
-                                        <div class="main-slider-two__btn">
-                                            <a href="/services" class="solox-btn solox-btn--base"><span>Discover more</span></a><!-- slider-btn -->
+                                        <h2 class="main-slider-two__title">Executive Serenity Spa</h2><!-- slider-title -->
+                                        <div class="main-slider-two__btn" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+                                            <a href="/booking" class="solox-btn solox-btn--base"><span>Book Now</span></a><!-- slider-btn -->
+                                            <a data-contact-phone href="/booking" class="solox-btn" style="border:1.5px solid #c2a74e;background:rgba(14,19,23,0.65);color:#fff;"><span><i class="fas fa-phone-alt" style="margin-right:7px;"></i>Call Us</span></a>
                                         </div>
                                     </div>
                                 </div>

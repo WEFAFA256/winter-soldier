@@ -7,9 +7,9 @@ import { parseServicePrice, isRealServiceTitle } from "@/lib/service-order";
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.executiveserenityspa.com").replace(/\/$/, "");
 
 export const metadata: Metadata = {
-  title: "Mobile Massage & Hotel Outcall Spa in Kampala | The Serenity Spa",
+  title: "Mobile Massage Kampala | Executive Serenity Spa",
   description:
-    "24/7 professional mobile massage delivered to your hotel or home in Kololo, Nakasero, Bugolobi, Muyenga, Ntinda, Munyonyo, and Greater Kampala.",
+    "24/7 professional mobile massage delivered to your hotel or home in Kololo, Nakasero, Bugolobi, Muyenga, Ntinda, Munyonyo & Greater Kampala.",
   keywords: [
     "mobile massage Kampala",
     "outcall massage Kampala",
@@ -21,14 +21,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "/mobile-massage",
-    title: "Mobile Massage & Outcall Spa in Kampala | The Serenity Spa",
+    title: "Mobile Massage Kampala | Executive Serenity Spa",
     description:
-      "Professional mobile massage delivered to your hotel, residence, or executive apartment anywhere in Kampala, 24/7.",
-    images: [{ url: "/assets/images/about/about-massage.jpg", alt: "The Serenity Spa Mobile Massage" }],
+      "24/7 mobile massage delivered to your hotel, residence, or apartment anywhere in Kampala.",
+    images: [{ url: "/assets/images/about/about-massage.jpg", alt: "Executive Serenity Spa Mobile Massage" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mobile Massage in Kampala | The Serenity Spa",
+    title: "Mobile Massage Kampala | Executive Serenity Spa",
     description: "Professional mobile massage delivered to your hotel or home in Kampala.",
   },
 };

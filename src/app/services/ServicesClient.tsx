@@ -720,8 +720,8 @@ export default function ServicesClient({ initialServices }: { initialServices?: 
                   a: "We operate two branches in Kampala: Sir Apollo Kaggwa Road and Mengo (opposite Mengo Hospital). Both locations are open 24 hours a day, 7 days a week.",
                 },
                 {
-                  q: "How can I book and pay for a massage at The Serenity Spa?",
-                  a: "Book online in minutes on our Booking page and pay securely via MTN MoMo or Airtel Money, or reach our concierge directly on WhatsApp.",
+                  q: "How can I book and pay for a massage at Executive Serenity Spa?",
+                  a: "Book online on our Booking page and choose Pay at Spa or pay securely via MTN MoMo or Airtel Money, or call/message our team directly on Telegram.",
                 },
                 {
                   q: "Do you offer mobile or hotel outcall massage in Kampala?",
