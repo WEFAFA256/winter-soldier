@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import CustomCursor from "@/components/CustomCursor";
 import MobileDrawer from "@/components/MobileDrawer";
+import { useSiteContact } from "@/components/ContactProvider";
 import {
   fetchSiteContent,
   getCachedSiteContent,
@@ -57,6 +58,7 @@ function ServiceCard({
   const { ref, floatClass, style: floatStyle } = useScrollFloat<HTMLDivElement>({
     delay: (index % 3) * 0.1 + 0.05,
   });
+  const { telegramUrl } = useSiteContact();
 
   return (
     <div
@@ -241,45 +243,92 @@ function ServiceCard({
             <div style={{ flex: 1, height: "1px", backgroundColor: "rgba(0, 0, 0, 0.35)" }} />
           </div>
 
-          {/* BOOK NOW — black luxury button with gold text & calendar icon */}
-          <Link
-            href={"/booking?service=" + encodeURIComponent(service.title) + "&price=" + encodeURIComponent(String(service.price)) + (imgSrc ? "&image=" + encodeURIComponent(imgSrc) : "")}
+          {/* Action Buttons Row: Telegram (left) + Book Now (right) */}
+          <div
             style={{
               display: "flex",
               alignItems: "center",
-              justifyContent: "center",
-              gap: "9px",
+              gap: "10px",
               width: "100%",
-              padding: "14px 20px",
-              backgroundColor: "#141210",
-              color: "#deb853",
-              border: "1px solid rgba(222, 184, 83, 0.25)",
-              textDecoration: "none",
-              fontSize: "13px",
-              fontWeight: 800,
-              letterSpacing: "1.6px",
-              textTransform: "uppercase",
-              borderRadius: "6px",
-              transition: "all 0.22s ease",
-              boxSizing: "border-box",
-              boxShadow: "0 4px 14px rgba(0, 0, 0, 0.3)",
               position: "relative",
               zIndex: 1,
             }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.backgroundColor = "#241f1a";
-              e.currentTarget.style.borderColor = "rgba(222, 184, 83, 0.6)";
-              e.currentTarget.style.color = "#edd07c";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.backgroundColor = "#141210";
-              e.currentTarget.style.borderColor = "rgba(222, 184, 83, 0.25)";
-              e.currentTarget.style.color = "#deb853";
-            }}
           >
-            <i className="fas fa-calendar-check" style={{ fontSize: "14px", color: "#deb853" }}></i>
-            BOOK NOW
-          </Link>
+            <a
+              href={telegramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                flex: 1,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: "7px",
+                padding: "13px 10px",
+                backgroundColor: "transparent",
+                border: "1.5px solid rgba(20, 18, 16, 0.55)",
+                color: "#141210",
+                borderRadius: "6px",
+                fontSize: "12px",
+                fontWeight: 800,
+                letterSpacing: "1px",
+                textTransform: "uppercase",
+                textDecoration: "none",
+                transition: "background-color 0.2s ease, border-color 0.2s ease",
+                boxSizing: "border-box",
+                whiteSpace: "nowrap",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.backgroundColor = "rgba(20, 18, 16, 0.1)";
+                e.currentTarget.style.borderColor = "#141210";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.backgroundColor = "transparent";
+                e.currentTarget.style.borderColor = "rgba(20, 18, 16, 0.55)";
+              }}
+            >
+              <i className="fab fa-telegram" style={{ fontSize: "15px" }}></i>
+              Telegram
+            </a>
+
+            <Link
+              href={"/booking?service=" + encodeURIComponent(service.title) + "&price=" + encodeURIComponent(String(service.price)) + (imgSrc ? "&image=" + encodeURIComponent(imgSrc) : "")}
+              style={{
+                flex: 1.15,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: "7px",
+                padding: "13px 10px",
+                backgroundColor: "#141210",
+                color: "#deb853",
+                border: "1px solid rgba(222, 184, 83, 0.25)",
+                textDecoration: "none",
+                fontSize: "12px",
+                fontWeight: 800,
+                letterSpacing: "1px",
+                textTransform: "uppercase",
+                borderRadius: "6px",
+                transition: "all 0.22s ease",
+                boxSizing: "border-box",
+                boxShadow: "0 4px 14px rgba(0, 0, 0, 0.3)",
+                whiteSpace: "nowrap",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.backgroundColor = "#241f1a";
+                e.currentTarget.style.borderColor = "rgba(222, 184, 83, 0.6)";
+                e.currentTarget.style.color = "#edd07c";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.backgroundColor = "#141210";
+                e.currentTarget.style.borderColor = "rgba(222, 184, 83, 0.25)";
+                e.currentTarget.style.color = "#deb853";
+              }}
+            >
+              <i className="fas fa-calendar-check" style={{ fontSize: "14px", color: "#deb853" }}></i>
+              BOOK NOW
+            </Link>
+          </div>
         </div>
       </div>
     </div>

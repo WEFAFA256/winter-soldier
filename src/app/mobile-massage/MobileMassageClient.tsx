@@ -73,7 +73,7 @@ function MobileServiceCard({
   const { ref, floatClass, style: floatStyle } = useScrollFloat<HTMLDivElement>({
     delay: (index % 3) * 0.08,
   });
-  const { whatsappLink } = useSiteContact();
+  const { telegramUrl } = useSiteContact();
 
   const displayPrice = formatServicePrice(service.price);
   const bookingPrice = parseServicePrice(service.price);
@@ -215,7 +215,7 @@ function MobileServiceCard({
             {service.description || "A soothing treatment designed to revitalize mind, body, and senses."}
           </p>
 
-          {/* Action Buttons Row: WhatsApp (left) + Book Now (right) */}
+          {/* Action Buttons Row: Telegram (left) + Book Now (right) */}
           <div
             style={{
               display: "flex",
@@ -225,9 +225,9 @@ function MobileServiceCard({
               marginTop: "18px",
             }}
           >
-            {/* WhatsApp button (left) */}
+            {/* Telegram button (left) */}
             <a
-              href={whatsappLink(`Hello, I'd like to book an out-call for ${service.title} (${displayPrice}) at my location.`)}
+              href={telegramUrl}
               target="_blank"
               rel="noopener noreferrer"
               style={{
@@ -259,8 +259,8 @@ function MobileServiceCard({
                 e.currentTarget.style.borderColor = "rgba(184, 146, 47, 0.6)";
               }}
             >
-              <i className="fab fa-whatsapp" style={{ fontSize: "15px" }}></i>
-              WhatsApp
+              <i className="fab fa-telegram" style={{ fontSize: "15px" }}></i>
+              Telegram
             </a>
 
             {/* Book Now button (right) */}
