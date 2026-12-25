@@ -347,7 +347,7 @@ export default function Home() {
                                         <h1 class="main-slider-two__title">Executive Serenity Spa</h1><!-- slider-title -->
                                         <div class="main-slider-two__btn" data-hero-intro-end style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
                                             <a href="/booking" class="solox-btn solox-btn--base"><span>Book Now</span></a><!-- slider-btn -->
-                                            <a data-contact-phone href="/booking" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 34px;border:1.5px solid #c2a74e;background:rgba(14,19,23,0.82);color:#ffffff;font-size:12px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;text-decoration:none;line-height:1;"><i class="fas fa-phone-alt" style="color:#c2a74e;"></i><span>Call Us</span></a>
+                                            <a data-contact-phone href="/booking" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14.75px 46.5px;border:1.5px solid #c2a74e;background:rgba(14,19,23,0.82);color:#ffffff;font-family:var(--solox-font, 'Plus Jakarta Sans', sans-serif);font-size:12px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;text-decoration:none;box-sizing:border-box;"><i class="fas fa-phone-alt" style="color:#c2a74e;"></i><span>Call Us</span></a>
                                         </div>
                                     </div>
                                 </div>
@@ -370,7 +370,7 @@ export default function Home() {
                                         <h2 class="main-slider-two__title">Executive Serenity Spa</h2><!-- slider-title -->
                                         <div class="main-slider-two__btn" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
                                             <a href="/booking" class="solox-btn solox-btn--base"><span>Book Now</span></a><!-- slider-btn -->
-                                            <a data-contact-phone href="/booking" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 34px;border:1.5px solid #c2a74e;background:rgba(14,19,23,0.82);color:#ffffff;font-size:12px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;text-decoration:none;line-height:1;"><i class="fas fa-phone-alt" style="color:#c2a74e;"></i><span>Call Us</span></a>
+                                            <a data-contact-phone href="/booking" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14.75px 46.5px;border:1.5px solid #c2a74e;background:rgba(14,19,23,0.82);color:#ffffff;font-family:var(--solox-font, 'Plus Jakarta Sans', sans-serif);font-size:12px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;text-decoration:none;box-sizing:border-box;"><i class="fas fa-phone-alt" style="color:#c2a74e;"></i><span>Call Us</span></a>
                                         </div>
                                     </div>
                                 </div>
@@ -393,7 +393,7 @@ export default function Home() {
                                         <h2 class="main-slider-two__title">Executive Serenity Spa</h2><!-- slider-title -->
                                         <div class="main-slider-two__btn" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
                                             <a href="/booking" class="solox-btn solox-btn--base"><span>Book Now</span></a><!-- slider-btn -->
-                                            <a data-contact-phone href="/booking" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 34px;border:1.5px solid #c2a74e;background:rgba(14,19,23,0.82);color:#ffffff;font-size:12px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;text-decoration:none;line-height:1;"><i class="fas fa-phone-alt" style="color:#c2a74e;"></i><span>Call Us</span></a>
+                                            <a data-contact-phone href="/booking" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14.75px 46.5px;border:1.5px solid #c2a74e;background:rgba(14,19,23,0.82);color:#ffffff;font-family:var(--solox-font, 'Plus Jakarta Sans', sans-serif);font-size:12px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;text-decoration:none;box-sizing:border-box;"><i class="fas fa-phone-alt" style="color:#c2a74e;"></i><span>Call Us</span></a>
                                         </div>
                                     </div>
                                 </div>
